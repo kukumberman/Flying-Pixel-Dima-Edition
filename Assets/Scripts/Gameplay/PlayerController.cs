@@ -1,0 +1,56 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerController : MonoBehaviour
+{
+    [SerializeField] private Transform cube = null;
+    [SerializeField] private Transform shadow = null;
+
+    [SerializeField] private bool isHardMode = false;
+    [SerializeField] private float speed = 1;
+    [SerializeField] private float height = 2;
+
+    private float elapsedTime = 0;
+
+    private void Update()
+    {
+        elapsedTime += speed * Time.deltaTime;
+
+        shadow.localPosition = Vector3.up * GetVerticalPosition(); 
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            cube.localPosition = shadow.localPosition;
+        }
+    }
+
+    private float GetVerticalPosition()
+    {
+        float y = 0;
+
+        if (isHardMode)
+        {
+            float noise = Mathf.PerlinNoise(elapsedTime, 0);
+            noise = noise * 2 - 1;
+            y = noise * height;
+        }
+        else
+        {
+            y = Mathf.Sin(elapsedTime) * height;
+        }
+
+        return y;
+    }
+
+    private void OnDrawGizmos()
+    {
+        for (int i = -1; i <= 1; i++)
+        {
+            if (i == 0) continue;
+
+            Vector3 point = Vector3.up * i * height;
+            Gizmos.DrawLine(transform.position, point);
+        }
+    }
+}
