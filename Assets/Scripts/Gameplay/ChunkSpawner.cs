@@ -23,12 +23,21 @@ public class ChunkSpawner : MonoBehaviour
 
     private Vector3 nextSpawnPosition = Vector3.zero;
 
-    private void Start()
+    public void SpawnBasicChunks(Vector3 startPosition)
     {
+        nextSpawnPosition = startPosition;
+
         for (int i = 0; i < startAmount; i++)
         {
             SpawnChunk();
         }
+    }
+
+    public void SpawnChunkAt(Vector3 position)
+    {
+        nextSpawnPosition = position;
+
+        SpawnChunk();
     }
 
     private void SpawnChunk()

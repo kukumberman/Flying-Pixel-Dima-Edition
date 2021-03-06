@@ -15,19 +15,19 @@ public class Chunk : MonoBehaviour
         obstacles = GetComponentsInChildren<ObstacleBehaviour>();
     }
 
-    private void Update()
-    {
-        for (int i = 0; i < obstacles.Length; i++)
-        {
-            obstacles[i].MoveBlade();
-        }
-    }
-
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
 
         Vector3 center = transform.position + new Vector3(size.x / 2, 0);
         Gizmos.DrawWireCube(center, size);
+    }
+
+    public void OnUpdate()
+    {
+        for (int i = 0; i < obstacles.Length; i++)
+        {
+            obstacles[i].OnUpdate();
+        }
     }
 }

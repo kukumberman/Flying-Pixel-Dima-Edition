@@ -21,17 +21,14 @@ public class ObstacleBehaviour : MonoBehaviour
         blade.transform.position = currentPoint.position;
     }
 
-    public void MoveBlade()
+    public void OnUpdate()
     {
         blade.MoveTowards(currentPoint.position, moveSpeed);
+
+        ValidateBladePosition();
     }
 
-    private void Update()
-    {
-        Foo();
-    }
-
-    public void Foo()
+    private void ValidateBladePosition()
     {
         Vector3 pos = blade.transform.position;
 

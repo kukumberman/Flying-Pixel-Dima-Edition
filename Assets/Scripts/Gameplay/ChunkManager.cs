@@ -8,18 +8,20 @@ public class ChunkManager : MonoBehaviour
 
     private List<Chunk> spawnedChunks = new List<Chunk>();
 
-    private Camera cam = null;
-    private float cameraWidth = 0;
+    private CameraController cameraController = null;
 
     private ChunkSpawner chunkSpawner = null;
 
     private void Awake()
     {
-        cam = Camera.main;
-
-        cameraWidth = cam.orthographicSize * 2 * cam.aspect;
+        cameraController = FindObjectOfType<CameraController>();
 
         chunkSpawner = FindObjectOfType<ChunkSpawner>();
+    }
+
+    private void Start()
+    {
+        chunkSpawner.SpawnBasicChunks(cameraController.GetSidePosition(1));
     }
 
     private void OnEnable()
@@ -38,8 +40,33 @@ public class ChunkManager : MonoBehaviour
         {
             Chunk chunk = spawnedChunks[i];
 
+            Vector3 position = chunk.transform.position;
+
+            if (position.x + chunk.HorizontalSize < cameraController.GetSidePosition(-1).x)
+            {
+                spawnedChunks.Remove(chunk);
+                Destroy(chunk.gameObject);
+
+
+                Chunk lastChunk = spawnedChunks[spawnedChunks.Count - 1];
+                Vector3 newPosition = lastChunk.transform.position + Vector3.right * chunk.HorizontalSize;
+                chunkSpawner.SpawnChunkAt(newPosition);
+
+                break;
+            }
+
             chunk.transform.Translate(Vector3.left * moveSpeed * Time.deltaTime);
+
+            chunk.OnUpdate();
         }
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (!cameraController) return;
+
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireSphere(cameraController.GetSidePosition(-1), 1);
     }
 
     private void OnChunkSpawned(ChunkSpawner.OnChunkSpawnedEventArgs args)
