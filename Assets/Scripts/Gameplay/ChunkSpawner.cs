@@ -4,6 +4,18 @@ using UnityEngine;
 
 public class ChunkSpawner : MonoBehaviour
 {
+    public class OnChunkSpawnedEventArgs
+    {
+        public Chunk Chunk = null;
+
+        public OnChunkSpawnedEventArgs(Chunk chunk)
+        {
+            Chunk = chunk;
+        }
+    }
+
+    public event System.Action<OnChunkSpawnedEventArgs> OnChunkSpawned;
+
     [SerializeField] private Chunk[] chunkPrefabs = null;
     [SerializeField] private int startAmount = 5;
 
@@ -15,11 +27,11 @@ public class ChunkSpawner : MonoBehaviour
     {
         for (int i = 0; i < startAmount; i++)
         {
-            Spawn();
+            SpawnChunk();
         }
     }
 
-    private void Spawn()
+    private void SpawnChunk()
     {
         int randomIndex = Random.Range(0, chunkPrefabs.Length);
 
@@ -30,7 +42,9 @@ public class ChunkSpawner : MonoBehaviour
 
         previousIndex = randomIndex;
 
-        Chunk chunk = Instantiate(chunkPrefabs[randomIndex], nextSpawnPosition, Quaternion.identity);
+        Chunk chunk = Instantiate(chunkPrefabs[randomIndex], nextSpawnPosition, Quaternion.identity, transform);
+
+        OnChunkSpawned?.Invoke(new OnChunkSpawnedEventArgs(chunk));
 
         nextSpawnPosition.x += chunk.HorizontalSize;
     }

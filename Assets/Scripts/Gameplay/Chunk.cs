@@ -8,6 +8,21 @@ public class Chunk : MonoBehaviour
 
     public float HorizontalSize => size.x;
 
+    private ObstacleBehaviour[] obstacles = new ObstacleBehaviour[0];
+
+    private void Start()
+    {
+        obstacles = GetComponentsInChildren<ObstacleBehaviour>();
+    }
+
+    private void Update()
+    {
+        for (int i = 0; i < obstacles.Length; i++)
+        {
+            obstacles[i].MoveBlade();
+        }
+    }
+
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.red;
