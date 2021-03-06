@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd573ca59d8c52e4491bb34a6c4b5adf, type: 3}
+  m_Name: '[Eyes Skin Item] eyes_two_eyes_1'
+  m_EditorClassIdentifier: 
+  id: eyes_two_eyes_1
+  isUnlockedByDefault: 1
+  price: 0
+  sprite: {fileID: 21300000, guid: 246c61484945b3947ad7c94df72e2704, type: 3}
+  pupilsPositions:
+  - {x: -0.9, y: 0, z: 0}
+  - {x: 0.9, y: 0, z: 0}
