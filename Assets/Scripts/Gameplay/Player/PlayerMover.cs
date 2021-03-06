@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerController : MonoBehaviour
+public class PlayerMover : MonoBehaviour
 {
-    [SerializeField] private Transform cube = null;
     [SerializeField] private Transform shadow = null;
+    [SerializeField] private Transform cube = null;
 
     [SerializeField] private bool isHardMode = false;
     [SerializeField] private float speed = 1;
