@@ -5,25 +5,59 @@ using UnityEditor;
 
 // https://catlikecoding.com/unity/tutorials/editor/custom-data/
 
-[CustomPropertyDrawer(typeof(CurrencyAttribute))]
+[CustomPropertyDrawer(typeof(CurrencyEntity))]
 public class CurrencyAttributePropertyDrawer : PropertyDrawer
 {
     private bool isInitialized = false;
 
-    private string[] displayedOptions = new string[] { "Money", "Gold", "Diamonds" };
+    //new string[] { "Money", "Gold", "Diamonds" }
+    private string[] displayedOptions = null;
+
+    private Storage storage = null;
 
     private SerializedProperty amountProperty = null;
     private SerializedProperty nameProperty = null;
 
     public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
     {
-        if (!isInitialized) Initialize(property);
+        isInitialized = Initialize(property);
 
+        if (isInitialized)
+        {
+            DrawProperty(position, property, label);
+        }
+        else
+        {
+            EditorGUI.LabelField(position, label, new GUIContent("Not successfully initialized!"), EditorStyles.helpBox);
+        }
+    }
+
+    private bool Initialize(SerializedProperty property)
+    {
+        storage = Object.FindObjectOfType<Storage>();
+
+        if (storage && storage.CurrencyDatabase)
+        {
+            displayedOptions = storage.CurrencyDatabase.GetNames();
+
+            return true;
+        }
+
+        return false;
+    }
+
+    private void DrawProperty(Rect position, SerializedProperty property, GUIContent label)
+    {
         label = EditorGUI.BeginProperty(position, label, property);
 
         Rect contentPosition = EditorGUI.PrefixLabel(position, label);
 
+        EditorGUI.indentLevel = 0;
+
         var rects = GetHorizontalRects(contentPosition, 2, 10);
+
+        amountProperty = property.FindPropertyRelative("amount");
+        nameProperty = property.FindPropertyRelative("name");
 
         if (amountProperty != null)
         {
@@ -39,14 +73,6 @@ public class CurrencyAttributePropertyDrawer : PropertyDrawer
         }
 
         EditorGUI.EndProperty();
-    }
-
-    private void Initialize(SerializedProperty property)
-    {
-        //isInitialized = true;
-
-        amountProperty = property.FindPropertyRelative("amount");
-        nameProperty = property.FindPropertyRelative("name");
     }
 
     private void DrawRect(Rect rect, Color color, float alpha = 0.5f)
