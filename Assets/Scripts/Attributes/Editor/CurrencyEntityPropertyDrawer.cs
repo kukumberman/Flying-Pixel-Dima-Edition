@@ -6,7 +6,7 @@ using UnityEditor;
 // https://catlikecoding.com/unity/tutorials/editor/custom-data/
 
 [CustomPropertyDrawer(typeof(CurrencyEntity))]
-public class CurrencyAttributePropertyDrawer : PropertyDrawer
+public class CurrencyEntityPropertyDrawer : PropertyDrawer
 {
     private bool isInitialized = false;
 
