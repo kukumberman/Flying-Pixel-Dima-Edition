@@ -6,9 +6,13 @@ public class UserWallet : Wallet
 {
     private SaveBehaviour saveBehaviour = null;
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
+
         saveBehaviour = GetComponent<SaveBehaviour>();
+
+        // to do: load if exists else populate with start amount
     }
 
     public override bool Add(CurrencyEntity currencyEntity)

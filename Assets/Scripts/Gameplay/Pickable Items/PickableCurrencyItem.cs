@@ -19,7 +19,8 @@ public class PickableCurrencyItem : PickableItem
         {
             // to do:
             // play sound
-            // destroy item
+
+            Destroy(gameObject);
         }
     }
 }

@@ -13,5 +13,9 @@ public class PlayerCollision : MonoBehaviour
         {
             OnBladeCollision?.Invoke();
         }
+        else if (collision.TryGetComponent<PickableItem>(out var item))
+        {
+            item.Pickup();
+        }
     }
 }

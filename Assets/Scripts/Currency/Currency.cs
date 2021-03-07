@@ -16,6 +16,18 @@ public class Currency
 
     public void Add(CurrencyEntity currencyEntity)
     {
-        currencies.Add(currencyEntity);
+        if (!GetCurrency(currencyEntity.Name, out var temp))
+        {
+            currencies.Add(currencyEntity);
+        }
+        else
+        {
+            Debug.LogWarning($"Wallet already contains [{currencyEntity.Name}]");
+        }
+    }
+
+    public void Clear()
+    {
+        currencies.Clear();
     }
 }
