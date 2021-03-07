@@ -13,6 +13,8 @@ public class CameraController : MonoBehaviour
     private void Awake()
     {
         cam = Camera.main;
+
+        Calculate();
     }
 
     private void Calculate()
@@ -35,7 +37,11 @@ public class CameraController : MonoBehaviour
     // -1: returns left side, 1: returns right side
     public Vector3 GetSidePosition(int x)
     {
-        if (!isCalculated) Calculate();
+        if (!isCalculated)
+        {
+            Debug.Log("camera calculated at outside self");
+            Calculate();
+        }
 
         return transform.position + Vector3.right * cameraWidth * 0.5f * x;
     }

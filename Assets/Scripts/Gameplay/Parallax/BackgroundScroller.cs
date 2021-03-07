@@ -4,21 +4,22 @@ using UnityEngine;
 
 public class BackgroundScroller : MonoBehaviour
 {
+    [SerializeField] private float speedMultiplier = 1;
     [SerializeField] private BackgroundLayer[] layers = null;
 
-    private Camera cam = null;
     private Vector3 screenBounds = Vector3.zero;
-    private float cameraWidth = 0;
+
+    private float coef = 0.9f;
+
+    private CameraController cameraController = null;
 
     //private Vector3 cameraPreviousPosition = Vector3.zero;
 
     private void Start()
     {
-        cam = Camera.main;
-        screenBounds = cam.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height));
+        cameraController = FindObjectOfType<CameraController>();
 
-        float height = cam.orthographicSize * 2;
-        cameraWidth = height * cam.aspect;
+        screenBounds = cameraController.GetSidePosition(1);
 
         for (int i = 0; i < layers.Length; i++)
         {
@@ -36,16 +37,16 @@ public class BackgroundScroller : MonoBehaviour
 
             // use this if camera is moving (like 2d galaxy runner) - dont forget to unkomment last line
 
-            //Vector3 difference = cam.transform.position - cameraPreviousPosition;
+            //Vector3 difference = cameraController.transform.position - cameraPreviousPosition;
             //Vector3 translation = Vector3.Scale(difference, layer.Speed);
 
             // use this if camera is not moving (like 2d dino runner static player)
 
-            Vector3 translation = Vector3.left * layer.HorizontalSpeed * Time.deltaTime;
+            Vector3 translation = Vector3.left * layer.HorizontalSpeed * speedMultiplier * Time.deltaTime;
             layer.transform.Translate(translation);
         }
 
-        //cameraPreviousPosition = cam.transform.position;
+        //cameraPreviousPosition = cameraController.transform.position;
     }
 
     private void CreateLayer(BackgroundLayer layer)
@@ -53,8 +54,6 @@ public class BackgroundScroller : MonoBehaviour
         float width = layer.Width;
         int childsNeeded = Mathf.CeilToInt(screenBounds.x * 2 / width) + 1;
 
-        //GameObject parent = new GameObject("[Parent] " + layer.name);
-        //parent.transform.SetParent(transform);
         var clone = Instantiate(layer);
 
         for (int i = 0; i < childsNeeded; i++)
@@ -76,44 +75,35 @@ public class BackgroundScroller : MonoBehaviour
 
     private void RepositionLayer(BackgroundLayer layer)
     {
-        //Transform[] childrens = layer.GetComponentsInChildren<Transform>();
-
-        //if (childrens.Length > 1)
         int childCount = layer.transform.childCount;
+
         if (childCount > 1)
         {
-            //Transform first = childrens[1];
-            //Transform last = childrens[childrens.Length - 1];
-
             var first = layer.transform.GetChild(0);
             var last = layer.transform.GetChild(childCount - 1);
 
             float halfWidth = last.GetComponent<SpriteRenderer>().bounds.extents.x;
 
-            var camPosition = cam.transform.position;
-
-            float coef = 0.9f;
-
-            //if (camPosition.x + screenBounds.x > last.position.x + halfWidth)
-            if (camPosition.x + cameraWidth * 0.5 > last.position.x + halfWidth * coef)
+            if (cameraController.GetSidePosition(1).x > last.position.x + halfWidth * coef)
             {
                 first.SetAsLastSibling();
                 var pos = last.position;
                 pos.x += halfWidth * 2;
                 first.position = pos;
-
-                //first.position = new Vector3(last.position.x + halfWidth * 2, last.position.y, last.position.z);
             }
-            //else if (camPosition.x - screenBounds.x < first.position.x - halfWidth)
-            else if (camPosition.x - cameraWidth * 0.5 < first.position.x - halfWidth * coef)
+            else if (cameraController.GetSidePosition(-1).x < first.position.x - halfWidth * coef)
             {
                 last.SetAsFirstSibling();
                 var pos = first.position;
                 pos.x -= halfWidth * 2;
                 last.position = pos;
-
-                //last.position = new Vector3(first.position.x - halfWidth * 2, first.position.y, first.position.z);
             }
         }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireSphere(screenBounds, 1f);
     }
 }
