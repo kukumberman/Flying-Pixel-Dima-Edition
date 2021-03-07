@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: '[Currency Item] Diamonds'
   m_EditorClassIdentifier: 
   currencyName: Diamonds
-  startAmount: 0
-  sprite: {fileID: 0}
+  startAmount: 100
+  sprite: {fileID: 21300000, guid: 8935e4be9da428d4b90e9fd204721437, type: 3}
