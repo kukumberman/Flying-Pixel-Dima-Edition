@@ -13,7 +13,7 @@ public class UserWallet : Wallet
 
     public override bool Add(CurrencyEntity currencyEntity)
     {
-        bool success = Add(currencyEntity);
+        bool success = base.Add(currencyEntity);
 
         if (success)
         {
@@ -25,7 +25,7 @@ public class UserWallet : Wallet
 
     public override bool Subtract(CurrencyEntity currencyEntity)
     {
-        bool success = Subtract(currencyEntity);
+        bool success = base.Subtract(currencyEntity);
 
         if (success)
         {
