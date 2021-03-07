@@ -17,4 +17,19 @@ public class CurrencyDatabase : GenericDatabase<CurrencyItem>
 
         return names;
     }
+
+    public Sprite GetSprite(string name)
+    {
+        for (int i = 0; i < Items.Length; i++)
+        {
+            CurrencyItem item = Items[i];
+
+            if (item.Name == name)
+            {
+                return item.Sprite;
+            }
+        }
+
+        return null;
+    }
 }
