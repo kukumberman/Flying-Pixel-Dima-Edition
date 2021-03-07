@@ -10,4 +10,11 @@ public class GameplayWallet : Wallet
 
         PopulateCurrency(false);
     }
+
+    public override bool GetCurrency(string name, out CurrencyEntity entity)
+    {
+        if (!isInitialized) PopulateCurrency(false);
+
+        return base.GetCurrency(name, out entity);
+    }
 }

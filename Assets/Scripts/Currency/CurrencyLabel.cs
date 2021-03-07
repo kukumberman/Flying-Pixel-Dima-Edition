@@ -25,6 +25,11 @@ public class CurrencyLabel : MonoBehaviour
         wallet.GetCurrency(currencyName, out currencyEntity);
     }
 
+    private void Start()
+    {
+        OnCurrencyAmountChanged(currencyEntity.Amount);
+    }
+
     private void OnEnable()
     {
         currencyEntity.OnAmountChanged += OnCurrencyAmountChanged;
