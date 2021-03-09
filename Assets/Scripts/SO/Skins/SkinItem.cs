@@ -10,5 +10,5 @@ public class SkinItem : PaidItem
     [SerializeField, ShowSprite] private Sprite sprite = null;
 
     public bool IsUnlockedByDefault => isUnlockedByDefault;
-    public Sprite Sprite => Sprite;
+    public Sprite Sprite => sprite;
 }
