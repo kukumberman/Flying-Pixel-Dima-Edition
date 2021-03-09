@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class UniqueItemsDatabase : GenericDatabase<UniqueItem>
+public class UniqueItemsDatabase<T> : GenericDatabase<T> where T : UniqueItem
 {
-    public bool GetItem(string id, ref UniqueItem uniqueItem)
+    public bool GetItem(string id, ref T uniqueItem)
     {
         for (int i = 0; i < Items.Length; i++)
         {
-            UniqueItem item = Items[i];
+            T item = Items[i] as T;
 
             if (item.Id == id)
             {
