@@ -7,7 +7,7 @@ public class SkinItem : PaidItem
 {
     [Header("Skin Item")]
     [SerializeField] private bool isUnlockedByDefault = false;
-    [SerializeField] private Sprite sprite = null;
+    [SerializeField, ShowSprite] private Sprite sprite = null;
 
     public bool IsUnlockedByDefault => isUnlockedByDefault;
     public Sprite Sprite => Sprite;
