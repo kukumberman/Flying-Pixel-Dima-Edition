@@ -9,13 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd573ca59d8c52e4491bb34a6c4b5adf, type: 3}
-  m_Name: '[Eyes Skin Item] eyes_two_eyes_1'
+  m_Script: {fileID: 11500000, guid: e6d4067abc4c3fd4db2c9d26740e389c, type: 3}
+  m_Name: '[Skin Item] body_blue'
   m_EditorClassIdentifier: 
-  id: eyes_two_eyes_1
+  id: body_blue
+  price:
+    name: Gold
+    amount: 100
   isUnlockedByDefault: 1
-  price: 0
-  sprite: {fileID: 21300000, guid: 246c61484945b3947ad7c94df72e2704, type: 3}
-  pupilsPositions:
-  - {x: -0.9, y: 0, z: 0}
-  - {x: 0.9, y: 0, z: 0}
+  sprite: {fileID: 21300000, guid: 45b484533c15b924a9771f6be42b4a71, type: 3}

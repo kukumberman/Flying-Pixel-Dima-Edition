@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: '[Skin Item] mouth_mouth_02'
   m_EditorClassIdentifier: 
   id: mouth_mouth_01
+  price:
+    name: Gold
+    amount: 200
   isUnlockedByDefault: 0
-  price: 100
   sprite: {fileID: 21300000, guid: a7c5d7c37db26b1428aee920cf43b733, type: 3}

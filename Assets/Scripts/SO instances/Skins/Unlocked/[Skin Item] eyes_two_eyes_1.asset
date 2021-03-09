@@ -10,9 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e6d4067abc4c3fd4db2c9d26740e389c, type: 3}
-  m_Name: '[Skin Item] body_blue_spots'
+  m_Name: '[Skin Item] eyes_two_eyes_1'
   m_EditorClassIdentifier: 
-  id: body_blue_spots
+  id: eyes_two_eyes_1
+  price:
+    name: Gold
+    amount: 100
   isUnlockedByDefault: 0
-  price: 100
-  sprite: {fileID: 21300000, guid: aa2baf124cf4a814f844f992ae4c9755, type: 3}
+  sprite: {fileID: 21300000, guid: 246c61484945b3947ad7c94df72e2704, type: 3}
