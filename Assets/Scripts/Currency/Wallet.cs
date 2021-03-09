@@ -4,32 +4,31 @@ using UnityEngine;
 
 public abstract class Wallet : MonoBehaviour
 {
+    public event System.Action OnWalletInitialized;
+
     [SerializeField] protected Currency currency = new Currency();
 
     private Storage storage = null;
-
-    protected bool isInitialized = false;
 
     protected virtual void Awake()
     {
         storage = FindObjectOfType<Storage>();
     }
 
+    protected virtual void Start()
+    {
+        Initialize();
+    }
+
+    protected abstract void Initialize();
+
+    protected void ForceEvent()
+    {
+        OnWalletInitialized?.Invoke();
+    }
+
     protected void PopulateCurrency(bool startAmount)
     {
-        if (isInitialized)
-        {
-            Debug.LogWarning("Trying to populate already full wallet!");
-            return;
-        }
-
-        // костыли с инициализацией
-        // дело в том что этот медод вызывается в Awake
-        // и в то же время CurrencyLabel кеширует свой CurrencyEntity (в Awake)
-        // лучше стоит указать Execution Order
-
-        storage = FindObjectOfType<Storage>();
-
         currency.Clear();
 
         for (int i = 0, length = storage.CurrencyDatabase.Items.Length; i < length; i++)
@@ -42,11 +41,9 @@ public abstract class Wallet : MonoBehaviour
             var c = new CurrencyEntity(currencyName, amount);
             currency.Add(c);
         }
-
-        isInitialized = true;
     }
 
-    public virtual bool GetCurrency(string name, out CurrencyEntity entity)
+    public bool GetCurrency(string name, out CurrencyEntity entity)
     {
         return currency.GetCurrency(name, out entity);
     }

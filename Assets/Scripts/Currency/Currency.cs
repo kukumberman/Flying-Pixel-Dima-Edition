@@ -9,9 +9,22 @@ public class Currency
 
     public bool GetCurrency(string name, out CurrencyEntity entity)
     {
-        entity = currencies.Find(e => e.Name == name);
+        entity = null;
 
-        return entity != null;
+        for (int i = 0, length = currencies.Count; i < length; i++)
+        {
+            if (currencies[i].Name == name)
+            {
+                entity = currencies[i];
+                return true;
+            }
+        }
+
+        return false;
+
+        //entity = currencies.Find(e => e.Name == name);
+
+        //return entity != null;
     }
 
     public void Add(CurrencyEntity currencyEntity)

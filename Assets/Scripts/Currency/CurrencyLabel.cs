@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class CurrencyLabel : MonoBehaviour
 {
@@ -9,7 +10,7 @@ public class CurrencyLabel : MonoBehaviour
     [SerializeField, Currency] private string currencyName = "";
 
     [Header("UI")]
-    [SerializeField] private Text amountLabel = null;
+    [SerializeField] private TextMeshProUGUI amountLabel = null;
     [SerializeField] private Image currencyImage = null;
 
     private CurrencyEntity currencyEntity = null;
@@ -21,23 +22,37 @@ public class CurrencyLabel : MonoBehaviour
         storage = FindObjectOfType<Storage>();
 
         currencyImage.sprite = storage.CurrencyDatabase.GetSprite(currencyName);
-
-        wallet.GetCurrency(currencyName, out currencyEntity);
-    }
-
-    private void Start()
-    {
-        OnCurrencyAmountChanged(currencyEntity.Amount);
     }
 
     private void OnEnable()
     {
-        currencyEntity.OnAmountChanged += OnCurrencyAmountChanged;
+        wallet.OnWalletInitialized += OnWalletInitialized;
     }
 
     private void OnDisable()
     {
+        wallet.OnWalletInitialized -= OnWalletInitialized;
+    }
+
+    private void OnDestroy()
+    {
         currencyEntity.OnAmountChanged -= OnCurrencyAmountChanged;
+    }
+
+    private void OnWalletInitialized()
+    {
+        if (wallet.GetCurrency(currencyName, out currencyEntity))
+        {
+            currencyEntity.OnAmountChanged += OnCurrencyAmountChanged;
+
+            OnCurrencyAmountChanged(currencyEntity.Amount);
+
+            Debug.Log($"label [{currencyEntity.Name} initialized!]");
+        }
+        else
+        {
+            Debug.Log("shit happens");
+        }
     }
 
     private void OnCurrencyAmountChanged(int amount)

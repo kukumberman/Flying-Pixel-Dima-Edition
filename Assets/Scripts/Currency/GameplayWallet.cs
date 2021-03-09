@@ -4,17 +4,10 @@ using UnityEngine;
 
 public class GameplayWallet : Wallet
 {
-    protected override void Awake()
+    protected override void Initialize()
     {
-        base.Awake();
-
         PopulateCurrency(false);
-    }
 
-    public override bool GetCurrency(string name, out CurrencyEntity entity)
-    {
-        if (!isInitialized) PopulateCurrency(false);
-
-        return base.GetCurrency(name, out entity);
+        ForceEvent();
     }
 }
