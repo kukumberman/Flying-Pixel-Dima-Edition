@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6faeee05a883437409eefbc63ef95670, type: 3}
+  m_Name: '[Skin Database]'
+  m_EditorClassIdentifier: 
+  body: {fileID: 11400000, guid: 08c2b039eed729e4ba273767aea3c27c, type: 2}
+  eyes: {fileID: 11400000, guid: eada98a34df67b14faa4a85a05c33f35, type: 2}
+  mouth: {fileID: 11400000, guid: 3ce2cb9ab025a524d9141899390e3245, type: 2}
