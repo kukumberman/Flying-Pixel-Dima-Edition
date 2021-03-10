@@ -20,7 +20,16 @@ public class PaidItemButton : MonoBehaviour
     [SerializeField] private Color boughtColor = Color.green;
     [SerializeField] private Color lockedColor = Color.red;
 
-    public void UpdateVisual(bool isUnlocked, bool isSelected, int price)
+    private CurrencyDatabase currencyDatabase = null;
+
+    private void Awake()
+    {
+        Storage storage = FindObjectOfType<Storage>();
+
+        currencyDatabase = storage.CurrencyDatabase;
+    }
+
+    public void UpdateVisual(bool isUnlocked, bool isSelected, CurrencyEntity price)
     {
         currencyImage.gameObject.SetActive(!isUnlocked);
         priceLabel.gameObject.SetActive(!isUnlocked);
@@ -35,7 +44,8 @@ public class PaidItemButton : MonoBehaviour
         }
         else
         {
-            priceLabel.text = price.ToString();
+            currencyImage.sprite = currencyDatabase.GetSprite(price.Name);
+            priceLabel.text = price.Amount.ToString();
             mainImage.color = lockedColor;
         }
     }

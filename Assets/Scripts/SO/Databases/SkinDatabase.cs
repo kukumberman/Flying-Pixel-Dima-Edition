@@ -3,14 +3,24 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "[Skin Database]", menuName = "SO/DB/Skin Database")]
-public class SkinDatabase : ScriptableObject
+public class SkinDatabase : GenericDatabase<SkinPartDatabase>
 {
-    [Header("Parts")]
-    [SerializeField] private SkinPartDatabase body = null;
-    [SerializeField] private SkinPartDatabase eyes = null;
-    [SerializeField] private SkinPartDatabase mouth = null;
+    public int GetMaxCount()
+    {
+        int count = 0;
 
-    public SkinPartDatabase Body => body;
-    public SkinPartDatabase Eyes => eyes;
-    public SkinPartDatabase Mouth => mouth;
+        for (int i = 0; i < Items.Length; i++)
+        {
+            var db = Items[i];
+
+            int length = db.Items.Length;
+
+            if (length > count)
+            {
+                count = length;
+            }
+        }
+
+        return count;
+    }
 }
