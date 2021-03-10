@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6d4067abc4c3fd4db2c9d26740e389c, type: 3}
   m_Name: '[Skin Item] mouth_mouth_02'
   m_EditorClassIdentifier: 
-  id: mouth_mouth_01
+  id: mouth_mouth_02
   price:
     name: Gold
     amount: 200
