@@ -13,15 +13,22 @@ public class PlayerMover : MonoBehaviour
 
     private float elapsedTime = 0;
 
-    private void Update()
+    private KeyCode[] keys = new KeyCode[] { KeyCode.Space, KeyCode.Mouse0 };
+
+    public void OnUpdate()
     {
         elapsedTime += speed * Time.deltaTime;
 
-        shadow.localPosition = Vector3.up * GetVerticalPosition(); 
+        shadow.localPosition = Vector3.up * GetVerticalPosition();
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        for (int i = 0; i < keys.Length; i++)
         {
-            cube.localPosition = shadow.localPosition;
+            if (Input.GetKeyDown(keys[i]))
+            {
+                cube.localPosition = shadow.localPosition;
+
+                break;
+            }
         }
     }
 

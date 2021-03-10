@@ -4,24 +4,10 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    private HealthSystem healthSystem = null;
-
+    [SerializeField] private PlayerMover mover = null;
     [SerializeField] private PlayerCollision collisionHandler = null;
 
-    public HealthSystem HealthSystem
-    {
-        get
-        {
-            if (!healthSystem) healthSystem = GetComponent<HealthSystem>();
-
-            return healthSystem;
-        }
-    }
-
-    private void Awake()
-    {
-        healthSystem = GetComponent<HealthSystem>();
-    }
+    private bool isMovingAllowed = true;
 
     private void OnEnable()
     {
@@ -33,8 +19,23 @@ public class PlayerController : MonoBehaviour
         collisionHandler.OnBladeCollision -= OnBladeCollision;
     }
 
+    private void Update()
+    {
+        if (isMovingAllowed)
+        {
+            mover.OnUpdate();
+        }
+    }
+
     private void OnBladeCollision()
     {
-        Debug.Log("blade");
+        Debug.Log("player controller - blade");
+
+        isMovingAllowed = false;
+    }
+
+    public void ContinuePlaying()
+    {
+        isMovingAllowed = true;
     }
 }
