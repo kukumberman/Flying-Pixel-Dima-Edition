@@ -29,6 +29,18 @@ public class SkinManager : MonoBehaviour
         }
     }
 
+    public class OnSkinChangedEventArgs
+    {
+        public SkinItem[] SkinItems { get; }
+
+        public OnSkinChangedEventArgs(SkinItem[] skinItems)
+        {
+            SkinItems = skinItems;
+        }
+    }
+
+    public event System.Action<OnSkinChangedEventArgs> OnSkinChanged;
+
     private SaveData saveData = null;
 
     [SerializeField] private SkinItem[] skinItems = null;
@@ -46,6 +58,11 @@ public class SkinManager : MonoBehaviour
         skinDatabase = storage.SkinDatabase;
 
         Load();
+    }
+
+    private void Start()
+    {
+        ForceEvent();
     }
 
     public bool IsItemUnlocked(string id, int partIndex)
@@ -69,7 +86,16 @@ public class SkinManager : MonoBehaviour
     {
         saveData.SkinParts[partIndex].SelectedItemID = id;
 
+        skinDatabase.Items[partIndex].GetItem(id, ref skinItems[partIndex]);
+
+        ForceEvent();
+
         Save();
+    }
+
+    private void ForceEvent()
+    {
+        OnSkinChanged?.Invoke(new OnSkinChangedEventArgs(skinItems));
     }
 
     private void Save()
@@ -90,6 +116,8 @@ public class SkinManager : MonoBehaviour
             PopulateStartValues();
             Save();
         }
+
+        PopulateSkins();
     }
 
     private void PopulateStartValues()
@@ -119,8 +147,11 @@ public class SkinManager : MonoBehaviour
                 }
             }
         }
+    }
 
-        // 3 parts (same)
+    private void PopulateSkins()
+    {
+        int length = saveData.SkinParts.Length;
 
         skinItems = new SkinItem[length];
 

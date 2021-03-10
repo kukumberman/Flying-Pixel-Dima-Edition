@@ -9,6 +9,9 @@ public class SkinShopWindow : BaseWindow
     [SerializeField] private PaidItemButton paidItemButton = null;
     [SerializeField] private Image previewImage = null;
 
+    [Header("Wallet")]
+    [SerializeField] private UserWallet wallet = null;
+
     //[Header("Tabs")]
     //[SerializeField] private GameObject[] tabs = null;
 
@@ -20,11 +23,15 @@ public class SkinShopWindow : BaseWindow
 
     private SkinDatabase skinDatabase = null;
 
+    private SkinManager skinManager = null;
+
     private int tabIndex = 0;
     private int skinIndex = 0;
 
     private void Start()
     {
+        skinManager = FindObjectOfType<SkinManager>();
+
         Storage storage = FindObjectOfType<Storage>();
         skinDatabase = storage.SkinDatabase;
 
@@ -113,8 +120,32 @@ public class SkinShopWindow : BaseWindow
     public void OnPaidButtonClicked()
     {
         SkinItem item = GetSkinItem();
-        
-        // to do
+
+        bool isUnlocked = skinManager.IsItemUnlocked(item.Id, tabIndex);
+        bool isSelected = skinManager.IsItemSelected(item.Id, tabIndex);
+
+        if (!isSelected)
+        {
+            if (isUnlocked)
+            {
+                skinManager.SelectSkinPart(item.Id, tabIndex);
+            }
+            else
+            {
+                if (wallet.HasEnoughMoney(item.Price))
+                {
+                    wallet.Subtract(item.Price);
+
+                    skinManager.AddSkinPart(item.Id, tabIndex);
+                }
+                else
+                {
+                    Debug.Log($"not enough money for {item.Id}");
+                }
+            }
+        }
+
+        UpdateVisual();
     }
 
     private void OnSkinClicked(int index)
@@ -137,6 +168,11 @@ public class SkinShopWindow : BaseWindow
 
         previewImage.sprite = skinItem.Sprite;
 
-        paidItemButton.UpdateVisual(false, false, skinItem.Price);
+        bool isUnlocked = skinManager.IsItemUnlocked(skinItem.Id, tabIndex);
+        bool isSelected = skinManager.IsItemSelected(skinItem.Id, tabIndex);
+
+        //Debug.Log($"{skinItem.Id}, U: {isUnlocked}, S: {isSelected}");
+
+        paidItemButton.UpdateVisual(isUnlocked, isSelected, skinItem.Price);
     }
 }

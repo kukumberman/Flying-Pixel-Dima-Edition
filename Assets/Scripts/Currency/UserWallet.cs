@@ -10,8 +10,14 @@ public class UserWallet : Wallet
     {
         saveBehaviour = GetComponent<SaveBehaviour>();
 
-        // to do: load if exists else populate with start amount
-        PopulateCurrency(true);
+        if (saveBehaviour.Load(ref currency))
+        {
+            Debug.Log("wallet save loaded");
+        }
+        else
+        {
+            PopulateCurrency(true);
+        }
 
         ForceEvent();
     }

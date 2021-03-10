@@ -71,4 +71,14 @@ public abstract class Wallet : MonoBehaviour
 
         return false;
     }
+
+    public bool HasEnoughMoney(CurrencyEntity currencyEntity)
+    {
+        if (currency.GetCurrency(currencyEntity.Name, out CurrencyEntity entity))
+        {
+            return entity.Amount >= currencyEntity.Amount;
+        }
+
+        return false;
+    }
 }
