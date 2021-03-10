@@ -45,12 +45,16 @@ public class PlayerMover : MonoBehaviour
 
     private void OnDrawGizmos()
     {
+        Vector3 a = transform.position;
+
+        Gizmos.color = Color.red;
+
         for (int i = -1; i <= 1; i++)
         {
             if (i == 0) continue;
 
             Vector3 point = Vector3.up * i * height;
-            Gizmos.DrawLine(transform.position, point);
+            Gizmos.DrawLine(a, a + point);
         }
     }
 }
