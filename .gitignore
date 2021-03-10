@@ -5,6 +5,10 @@
 [Bb]uilds/
 Assets/AssetStoreTools*
 
+# Save
+[Aa]ssets/Save
+[Aa]ssets/Save.meta
+
 # Visual Studio cache directory
 .vs/
 
