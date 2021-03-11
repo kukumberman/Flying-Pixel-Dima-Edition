@@ -12,11 +12,21 @@ public class ChunkManager : MonoBehaviour
 
     private ChunkSpawner chunkSpawner = null;
 
+    private EndWindow endWindow = null;
+
+    private PlayerCollision playerCollision = null;
+
+    private bool isMoveAllowed = true;
+
     private void Awake()
     {
         cameraController = FindObjectOfType<CameraController>();
 
         chunkSpawner = FindObjectOfType<ChunkSpawner>();
+
+        endWindow = FindObjectOfType<EndWindow>();
+
+        playerCollision = FindObjectOfType<PlayerCollision>();
     }
 
     private void Start()
@@ -27,16 +37,27 @@ public class ChunkManager : MonoBehaviour
     private void OnEnable()
     {
         chunkSpawner.OnChunkSpawned += OnChunkSpawned;
+
+        endWindow.OnGameContinued += OnGameContinued;
+
+        playerCollision.OnBladeCollision += OnBladeCollision;
     }
 
     private void OnDisable()
     {
         chunkSpawner.OnChunkSpawned -= OnChunkSpawned;
+
+        endWindow.OnGameContinued -= OnGameContinued;
+
+        playerCollision.OnBladeCollision -= OnBladeCollision;
     }
 
     private void Update()
     {
-        for (int i = 0; i < spawnedChunks.Count; i++)
+        // dont move at all (but I think not the best way)
+        //if (!isMoveAllowed) return;
+
+        for (int i = 0, length = spawnedChunks.Count; i < length; i++)
         {
             Chunk chunk = spawnedChunks[i];
 
@@ -47,15 +68,21 @@ public class ChunkManager : MonoBehaviour
                 spawnedChunks.Remove(chunk);
                 Destroy(chunk.gameObject);
 
-
-                Chunk lastChunk = spawnedChunks[spawnedChunks.Count - 1];
-                Vector3 newPosition = lastChunk.transform.position + Vector3.right * chunk.HorizontalSize;
-                chunkSpawner.SpawnChunkAt(newPosition);
+                // dont spawn new chunk
+                if (isMoveAllowed)
+                {
+                    Chunk lastChunk = spawnedChunks[spawnedChunks.Count - 1];
+                    Vector3 newPosition = lastChunk.transform.position + Vector3.right * chunk.HorizontalSize;
+                    chunkSpawner.SpawnChunkAt(newPosition);
+                }
 
                 break;
             }
 
-            chunk.transform.Translate(Vector3.left * moveSpeed * Time.deltaTime);
+            if (isMoveAllowed)
+            {
+                chunk.transform.Translate(Vector3.left * moveSpeed * Time.deltaTime);
+            }
 
             chunk.OnUpdate();
         }
@@ -72,5 +99,30 @@ public class ChunkManager : MonoBehaviour
     private void OnChunkSpawned(ChunkSpawner.OnChunkSpawnedEventArgs args)
     {
         spawnedChunks.Add(args.Chunk);
+    }
+
+    private void OnBladeCollision()
+    {
+        isMoveAllowed = false;
+    }
+
+    private void OnGameContinued()
+    {
+        // destoy all chunks
+
+        for (int i = spawnedChunks.Count - 1; i >= 0; i--)
+        {
+            var chunk = spawnedChunks[i];
+
+            spawnedChunks.RemoveAt(i);
+
+            Destroy(chunk.gameObject);
+        }
+
+        // spawn new
+
+        chunkSpawner.SpawnBasicChunks(cameraController.GetSidePosition(1));
+
+        isMoveAllowed = true;
     }
 }

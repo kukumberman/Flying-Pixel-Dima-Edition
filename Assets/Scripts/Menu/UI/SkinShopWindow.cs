@@ -14,6 +14,8 @@ public class SkinShopWindow : BaseWindow
 
     //[Header("Tabs")]
     //[SerializeField] private GameObject[] tabs = null;
+    [Header("Animation")]
+    [SerializeField] private AnimatedElementUI[] animatedElements = null;
 
     [Header("Grid")]
     [SerializeField] private SkinElement skinElementPrefab = null;
@@ -38,6 +40,8 @@ public class SkinShopWindow : BaseWindow
         PopulateElements();
 
         OnTabClicked(tabIndex);
+
+        ChangeState(false, true);
     }
 
     private void PopulateElements()
@@ -59,7 +63,7 @@ public class SkinShopWindow : BaseWindow
         }
     }
 
-    public override void ChangeState(bool active)
+    public override void ChangeState(bool active, bool isImmediately)
     {
         if (active)
         {
@@ -68,9 +72,10 @@ public class SkinShopWindow : BaseWindow
             UpdateVisual();
         }
 
-        content.SetActive(active);
-
-        // replace with animations
+        for (int i = 0; i < animatedElements.Length; i++)
+        {
+            animatedElements[i].ChangeState(active, isImmediately);
+        }
     }
 
     public void OnTabClicked(int index)

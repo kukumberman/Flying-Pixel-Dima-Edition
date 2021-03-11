@@ -1556,6 +1556,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 525620073}
+  - component: {fileID: 525620074}
   m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
@@ -1581,8 +1582,24 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 600, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &525620074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 525620072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e6feb1e88a035c48998a8ab9810e575, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rectTransform: {fileID: 525620073}
+  isActiveState: 1
+  statePosition: {x: 0, y: 700}
+  duration: 1
 --- !u!1 &550886315
 GameObject:
   m_ObjectHideFlags: 0
@@ -2890,7 +2907,18 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1369265360}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1725291432}
+        m_MethodName: GoBack
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1369265360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3635,6 +3663,8 @@ MonoBehaviour:
   currencyEntity:
     name: Diamonds
     amount: 1
+  animatedElements:
+  - {fileID: 525620074}
   continueContent: {fileID: 1814850840}
   finishContent: {fileID: 2075603310}
   currencyLabel: {fileID: 1195272783}
@@ -4296,7 +4326,18 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2125338008}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1725291432}
+        m_MethodName: GoBack
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2125338008
 MonoBehaviour:
   m_ObjectHideFlags: 0

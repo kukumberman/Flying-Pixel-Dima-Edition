@@ -12,6 +12,9 @@ public class EndWindow : BaseWindow
     //[SerializeField] private int waitAmount = 2;
     [SerializeField] private CurrencyEntity currencyEntity = null;
 
+    [Header("Animation")]
+    [SerializeField] private AnimatedElementUI[] animatedElements = null;
+
     [Header("UI")]
     [SerializeField] private GameObject continueContent = null;
     [SerializeField] private GameObject finishContent = null;
@@ -35,8 +38,11 @@ public class EndWindow : BaseWindow
         playerCollision = FindObjectOfType<PlayerCollision>();
 
         currencyImage.sprite = FindObjectOfType<Storage>().CurrencyDatabase.GetSprite(currencyEntity.Name);
+    }
 
-        ChangeState(false);
+    private void Start()
+    {
+        ChangeState(false, true);
     }
 
     private void OnEnable()
@@ -59,15 +65,20 @@ public class EndWindow : BaseWindow
             currencyEntity.Amount = (int)Mathf.Pow(2, deathCount - 1);
             currencyLabel.text = currencyEntity.Amount.ToString();
 
-            ChangeState(true);
+            ChangeState(true, false);
         }
     }
 
-    public override void ChangeState(bool active)
+    public override void ChangeState(bool active, bool isImmediately)
     {
         // todo: using animation
 
-        content.SetActive(active);
+        //content.SetActive(active);
+
+        for (int i = 0; i < animatedElements.Length; i++)
+        {
+            animatedElements[i].ChangeState(active, isImmediately);
+        }
 
         if (active)
         {
@@ -87,10 +98,19 @@ public class EndWindow : BaseWindow
     {
         userWallet.Subtract(currencyEntity);
 
-        ChangeState(false);
-
-        playerController.ContinuePlaying();
+        ChangeState(false, false);
 
         isGameplayState = true;
+
+        OnGameContinued?.Invoke();
+
+        playerController.ContinuePlaying();
+    }
+
+    public void GoBack()
+    {
+        userWallet.Add(gameplayWallet);
+
+        Debug.Log("to do: load scene");
     }
 }

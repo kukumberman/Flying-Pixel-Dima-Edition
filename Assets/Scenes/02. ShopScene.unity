@@ -309,6 +309,7 @@ GameObject:
   - component: {fileID: 98555950}
   - component: {fileID: 98555949}
   - component: {fileID: 98555948}
+  - component: {fileID: 98555951}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -379,18 +380,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 98555949}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1502916435}
-        m_MethodName: ChangeState
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &98555949
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -427,6 +417,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 98555946}
   m_CullTransparentMesh: 0
+--- !u!114 &98555951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 98555946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c4220a655a4f9d418aa4346ff84a28d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  window: {fileID: 1502916435}
+  button: {fileID: 98555948}
+  isActive: 1
+  isImmediately: 0
 --- !u!1 &202124408
 GameObject:
   m_ObjectHideFlags: 0
@@ -2362,6 +2368,7 @@ GameObject:
   - component: {fileID: 1042399699}
   - component: {fileID: 1042399701}
   - component: {fileID: 1042399700}
+  - component: {fileID: 1042399702}
   m_Layer: 5
   m_Name: '[Horizontal] Buttons'
   m_TagString: Untagged
@@ -2428,6 +2435,47 @@ MonoBehaviour:
   m_ChildControlHeight: 0
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
+--- !u!114 &1042399702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042399698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e6feb1e88a035c48998a8ab9810e575, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rectTransform: {fileID: 1042399699}
+  isInverted: 1
+  isActiveState: 1
+  statePosition: {x: 0, y: -250}
+  duration: 1
+  animationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1043969651
 GameObject:
   m_ObjectHideFlags: 0
@@ -2589,6 +2637,7 @@ GameObject:
   - component: {fileID: 1060400672}
   - component: {fileID: 1060400671}
   - component: {fileID: 1060400670}
+  - component: {fileID: 1060400669}
   m_Layer: 5
   m_Name: '[Button] Close'
   m_TagString: Untagged
@@ -2616,6 +2665,22 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 75, y: 85}
   m_Pivot: {x: 1, y: 0}
+--- !u!114 &1060400669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1060400667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c4220a655a4f9d418aa4346ff84a28d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  window: {fileID: 1502916435}
+  button: {fileID: 1060400670}
+  isActive: 0
+  isImmediately: 0
 --- !u!114 &1060400670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2658,18 +2723,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1060400671}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1502916435}
-        m_MethodName: ChangeState
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1060400671
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3989,6 +4043,9 @@ MonoBehaviour:
   paidItemButton: {fileID: 1158726874}
   previewImage: {fileID: 866626643}
   wallet: {fileID: 750562528}
+  animatedElements:
+  - {fileID: 2114043977}
+  - {fileID: 1042399702}
   skinElementPrefab: {fileID: 7578692020803181574, guid: 1097036a3a6cc2d4388a945da377b39a,
     type: 3}
   skinElementsParent: {fileID: 1043969652}
@@ -5268,6 +5325,7 @@ GameObject:
   - component: {fileID: 2114043974}
   - component: {fileID: 2114043976}
   - component: {fileID: 2114043975}
+  - component: {fileID: 2114043977}
   m_Layer: 5
   m_Name: '[Image] Panel'
   m_TagString: Untagged
@@ -5335,6 +5393,47 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2114043973}
   m_CullTransparentMesh: 1
+--- !u!114 &2114043977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2114043973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e6feb1e88a035c48998a8ab9810e575, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rectTransform: {fileID: 2114043974}
+  isInverted: 0
+  isActiveState: 1
+  statePosition: {x: 900, y: 50}
+  duration: 1
+  animationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &2135304142
 GameObject:
   m_ObjectHideFlags: 0
@@ -5416,7 +5515,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1258644949}
   m_HandleRect: {fileID: 1258644948}
   m_Direction: 0
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:

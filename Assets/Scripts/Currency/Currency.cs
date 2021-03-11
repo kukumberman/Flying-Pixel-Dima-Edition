@@ -7,6 +7,24 @@ public class Currency
 {
     [SerializeField] private List<CurrencyEntity> currencies = new List<CurrencyEntity>();
 
+    public int Count => currencies.Count;
+
+    public bool GetCurrency(int index, out CurrencyEntity entity)
+    {
+        entity = null;
+
+        if (index >= 0 && index < Count)
+        {
+            entity = currencies[index];
+
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
     public bool GetCurrency(string name, out CurrencyEntity entity)
     {
         entity = null;

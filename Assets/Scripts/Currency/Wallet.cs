@@ -48,6 +48,26 @@ public abstract class Wallet : MonoBehaviour
         return currency.GetCurrency(name, out entity);
     }
 
+    public bool GetCurrency(int index, out CurrencyEntity entity)
+    {
+        return currency.GetCurrency(index, out entity);
+    }
+
+    public void Add(Wallet wallet)
+    {
+        for (int i = 0; i < currency.Count; i++)
+        {
+            if (wallet.GetCurrency(i, out var entity))
+            {
+                Add(entity);
+            }
+            else
+            {
+                Debug.LogWarning("add wallet shit happens");
+            }
+        }
+    }
+
     public virtual bool Add(CurrencyEntity currencyEntity)
     {
         if (currency.GetCurrency(currencyEntity.Name, out CurrencyEntity entity))
