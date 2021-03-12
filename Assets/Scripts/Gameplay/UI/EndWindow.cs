@@ -111,6 +111,12 @@ public class EndWindow : BaseWindow
         playerController.ContinuePlaying();
     }
 
+    public void OnClickDeclineContinue()
+    {
+        continueContent.SetActive(false);
+        finishContent.SetActive(true);
+    }
+
     public void OnClickLoadSceneAfterEnd(int sceneIndex)
     {
         userWallet.Add(gameplayWallet);
