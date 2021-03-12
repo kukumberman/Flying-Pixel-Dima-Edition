@@ -11,6 +11,11 @@ public class PlayerMover : MonoBehaviour
     [SerializeField] private float speed = 1;
     [SerializeField] private float height = 2;
 
+    [Header("Rotating")]
+    [SerializeField] private bool isRotating = false;
+    [SerializeField] private int maxAngle = 20;
+    [SerializeField] private float rotatingSpeedMultiplier = 1;
+
     private float elapsedTime = 0;
 
     private KeyCode[] keys = new KeyCode[] { KeyCode.Space, KeyCode.Mouse0 };
@@ -20,6 +25,12 @@ public class PlayerMover : MonoBehaviour
         elapsedTime += speed * Time.deltaTime;
 
         shadow.localPosition = Vector3.up * GetVerticalPosition();
+
+        if (isRotating)
+        {
+            float angle = Mathf.Sin(elapsedTime * rotatingSpeedMultiplier) * maxAngle;
+            cube.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+        }
 
         for (int i = 0; i < keys.Length; i++)
         {

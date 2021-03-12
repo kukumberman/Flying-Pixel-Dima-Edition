@@ -36,6 +36,10 @@ public class PlayerController : MonoBehaviour
 
     public void ContinuePlaying()
     {
+        Vector3 pos = collisionHandler.transform.position;
+        pos.y = 0;
+        collisionHandler.transform.position = pos;
+
         isMovingAllowed = true;
     }
 }

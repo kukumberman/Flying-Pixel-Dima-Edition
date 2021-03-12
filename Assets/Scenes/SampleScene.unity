@@ -1603,6 +1603,9 @@ MonoBehaviour:
   isHardMode: 0
   speed: 4
   height: 8
+  isRotating: 1
+  maxAngle: 10
+  rotatingSpeedMultiplier: 1
 --- !u!4 &602779412
 Transform:
   m_ObjectHideFlags: 0
