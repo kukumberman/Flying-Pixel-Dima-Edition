@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class ImageFader : MonoBehaviour
 {
+    public event System.Action<float> OnGlobalFadeProgress;
+
     [SerializeField] private float duration = 2;
 
     private CanvasGroup canvasGroup = null;
@@ -24,6 +26,8 @@ public class ImageFader : MonoBehaviour
         fadeSpeed = 1f / duration;
 
         Fade(1, true);
+
+        OnGlobalFadeProgress?.Invoke(1);
 
         yield return new WaitForSeconds(1);
 
@@ -56,6 +60,8 @@ public class ImageFader : MonoBehaviour
         percentage01 += fadeSpeed * Time.deltaTime;
 
         canvasGroup.alpha = Mathf.Lerp(currentValue, targetValue, percentage01);
+
+        OnGlobalFadeProgress?.Invoke(canvasGroup.alpha);
 
         if (percentage01 >= 1)
         {
