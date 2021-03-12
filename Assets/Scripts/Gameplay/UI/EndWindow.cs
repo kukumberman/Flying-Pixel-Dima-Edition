@@ -32,8 +32,12 @@ public class EndWindow : BaseWindow
 
     private bool isGameplayState = true;
 
+    private ImageFader imageFader = null;
+
     private void Awake()
     {
+        imageFader = FindObjectOfType<ImageFader>();
+
         playerController = FindObjectOfType<PlayerController>();
         playerCollision = FindObjectOfType<PlayerCollision>();
 
@@ -107,10 +111,10 @@ public class EndWindow : BaseWindow
         playerController.ContinuePlaying();
     }
 
-    public void GoBack()
+    public void OnClickLoadSceneAfterEnd(int sceneIndex)
     {
         userWallet.Add(gameplayWallet);
 
-        Debug.Log("to do: load scene");
+        imageFader.Fade(1, false, () => SceneLoader.LoadScene(sceneIndex));
     }
 }
