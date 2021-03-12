@@ -311,6 +311,7 @@ GameObject:
   - component: {fileID: 98555949}
   - component: {fileID: 98555948}
   - component: {fileID: 98555951}
+  - component: {fileID: 98555952}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -434,6 +435,19 @@ MonoBehaviour:
   button: {fileID: 98555948}
   isActive: 1
   isImmediately: 0
+--- !u!114 &98555952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 98555946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90125e31b4318bf41a87830d8c58d209, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 98555948}
 --- !u!1 &202124408
 GameObject:
   m_ObjectHideFlags: 0
@@ -727,6 +741,7 @@ GameObject:
   - component: {fileID: 339996563}
   - component: {fileID: 339996566}
   - component: {fileID: 339996567}
+  - component: {fileID: 339996568}
   m_Layer: 5
   m_Name: '[Button] Play'
   m_TagString: Untagged
@@ -888,6 +903,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneIndex: 2
+  button: {fileID: 339996563}
+--- !u!114 &339996568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 339996561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90125e31b4318bf41a87830d8c58d209, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   button: {fileID: 339996563}
 --- !u!1 &343335683
 GameObject:
@@ -1765,7 +1793,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 6
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &750562530
 MonoBehaviour:
@@ -2821,6 +2849,7 @@ GameObject:
   - component: {fileID: 1060400671}
   - component: {fileID: 1060400670}
   - component: {fileID: 1060400669}
+  - component: {fileID: 1060400673}
   m_Layer: 5
   m_Name: '[Button] Close'
   m_TagString: Untagged
@@ -2943,6 +2972,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1060400667}
   m_CullTransparentMesh: 0
+--- !u!114 &1060400673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1060400667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90125e31b4318bf41a87830d8c58d209, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 1060400670}
 --- !u!1 &1090094713
 GameObject:
   m_ObjectHideFlags: 0
@@ -3194,6 +3236,7 @@ GameObject:
   - component: {fileID: 1158726872}
   - component: {fileID: 1158726871}
   - component: {fileID: 1158726874}
+  - component: {fileID: 1158726875}
   m_Layer: 5
   m_Name: '[Paid Item Button]'
   m_TagString: Untagged
@@ -3331,6 +3374,19 @@ MonoBehaviour:
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   boughtColor: {r: 0, g: 1, b: 0, a: 1}
   lockedColor: {r: 1, g: 0, b: 0, a: 1}
+--- !u!114 &1158726875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1158726869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90125e31b4318bf41a87830d8c58d209, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 1158726871}
 --- !u!1 &1210499297
 GameObject:
   m_ObjectHideFlags: 0
@@ -4281,6 +4337,7 @@ GameObject:
   - component: {fileID: 1593862061}
   - component: {fileID: 1593862060}
   - component: {fileID: 1593862059}
+  - component: {fileID: 1593862062}
   m_Layer: 5
   m_Name: '[Button] Arrow'
   m_TagString: Untagged
@@ -4397,6 +4454,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1593862057}
   m_CullTransparentMesh: 0
+--- !u!114 &1593862062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1593862057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90125e31b4318bf41a87830d8c58d209, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 1593862059}
 --- !u!1 &1626013814
 GameObject:
   m_ObjectHideFlags: 0
@@ -5382,6 +5452,7 @@ GameObject:
   - component: {fileID: 2000374597}
   - component: {fileID: 2000374596}
   - component: {fileID: 2000374595}
+  - component: {fileID: 2000374598}
   m_Layer: 5
   m_Name: '[Button] Arrow (1)'
   m_TagString: Untagged
@@ -5498,6 +5569,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2000374593}
   m_CullTransparentMesh: 0
+--- !u!114 &2000374598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000374593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90125e31b4318bf41a87830d8c58d209, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  button: {fileID: 2000374595}
 --- !u!1 &2114043973
 GameObject:
   m_ObjectHideFlags: 0
@@ -5929,6 +6013,75 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1097036a3a6cc2d4388a945da377b39a, type: 3}
+--- !u!1001 &8526082546117265622
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8526082546716359779, guid: a854071f74571d1459aa67510b0f3a2a,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8526082546716359779, guid: a854071f74571d1459aa67510b0f3a2a,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8526082546716359779, guid: a854071f74571d1459aa67510b0f3a2a,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8526082546716359779, guid: a854071f74571d1459aa67510b0f3a2a,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8526082546716359779, guid: a854071f74571d1459aa67510b0f3a2a,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8526082546716359779, guid: a854071f74571d1459aa67510b0f3a2a,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8526082546716359779, guid: a854071f74571d1459aa67510b0f3a2a,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8526082546716359779, guid: a854071f74571d1459aa67510b0f3a2a,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8526082546716359779, guid: a854071f74571d1459aa67510b0f3a2a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8526082546716359779, guid: a854071f74571d1459aa67510b0f3a2a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8526082546716359779, guid: a854071f74571d1459aa67510b0f3a2a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8526082546716359780, guid: a854071f74571d1459aa67510b0f3a2a,
+        type: 3}
+      propertyPath: m_Name
+      value: '[AudioManager]'
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a854071f74571d1459aa67510b0f3a2a, type: 3}
 --- !u!1001 &8928893062162654543
 PrefabInstance:
   m_ObjectHideFlags: 0
