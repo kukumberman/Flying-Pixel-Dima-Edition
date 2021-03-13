@@ -109,6 +109,13 @@ public class SkinManager : MonoBehaviour
     {
         if (saveBehaviour.Load(ref saveData))
         {
+            // to do:
+            // итерировать каждый предмет и если такой "is unlocked by default" - добавить в сохранение
+            // это нужно при обновлении (добавлении нового контента)
+            // иначе игроку не добавится новые предметы которые доступны по умолчанию
+
+            PopulateUnlockedIntoSave();
+
             Debug.Log("loaded skin data");
         }
         else
@@ -143,6 +150,31 @@ public class SkinManager : MonoBehaviour
                     if (string.IsNullOrEmpty(part.SelectedItemID))
                     {
                         part.SelectedItemID = item.Id;
+                    }
+                }
+            }
+        }
+    }
+
+    private void PopulateUnlockedIntoSave()
+    {
+        int length = skinDatabase.Items.Length;
+
+        for (int i = 0; i < length; i++)
+        {
+            SkinPartDatabase db = skinDatabase.Items[i];
+
+            SaveableCollection part = saveData.SkinParts[i];
+
+            for (int j = 0; j < db.Items.Length; j++)
+            {
+                SkinItem item = db.Items[j];
+
+                if (item.IsUnlockedByDefault)
+                {
+                    if (!part.OwnedItemsIDs.Contains(item.Id))
+                    {
+                        part.OwnedItemsIDs.Add(item.Id);
                     }
                 }
             }
