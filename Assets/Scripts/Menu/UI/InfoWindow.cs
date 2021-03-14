@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using Newtonsoft.Json.Linq;
 
 public class InfoWindow : BaseWindow
 {
@@ -23,7 +24,10 @@ public class InfoWindow : BaseWindow
     {
         string text = textAssets[index].text;
 
-        contentLabel.text = text;
+        JObject jObject = JObject.Parse(text);
+
+        titleLabel.text = jObject["title"].Value<string>();
+        contentLabel.text = jObject["message"].Value<string>();
     }
 
     public override void ChangeState(bool active, bool isImmediately)
