@@ -6,8 +6,15 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private PlayerMover mover = null;
     [SerializeField] private PlayerCollision collisionHandler = null;
+    [Space]
+    [SerializeField] private GameObject statusKO = null;
 
     private bool isMovingAllowed = true;
+
+    private void Start()
+    {
+        statusKO.SetActive(false);
+    }
 
     private void OnEnable()
     {
@@ -32,6 +39,8 @@ public class PlayerController : MonoBehaviour
         Debug.Log("player controller - blade");
 
         isMovingAllowed = false;
+
+        statusKO.SetActive(true);
     }
 
     public void ContinuePlaying()
@@ -41,5 +50,7 @@ public class PlayerController : MonoBehaviour
         collisionHandler.transform.position = pos;
 
         isMovingAllowed = true;
+
+        statusKO.SetActive(false);
     }
 }

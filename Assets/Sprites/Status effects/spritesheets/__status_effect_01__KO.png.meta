@@ -1,7 +1,55 @@
 fileFormatVersion: 2
 guid: 27ca4bec1d0b8c64ea7eaca812db2cd3
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: -1590017479445443438
+    second: __status_effect_01__KO_0
+  - first:
+      213: 4020554308055512843
+    second: __status_effect_01__KO_1
+  - first:
+      213: -660770693616737387
+    second: __status_effect_01__KO_2
+  - first:
+      213: 5687927735199090077
+    second: __status_effect_01__KO_3
+  - first:
+      213: -8301763803384360814
+    second: __status_effect_01__KO_4
+  - first:
+      213: -8830932943981927040
+    second: __status_effect_01__KO_5
+  - first:
+      213: -6190258793963730831
+    second: __status_effect_01__KO_6
+  - first:
+      213: -8386403641871287793
+    second: __status_effect_01__KO_7
+  - first:
+      213: -7310672563388686653
+    second: __status_effect_01__KO_8
+  - first:
+      213: -2529407857506367869
+    second: __status_effect_01__KO_9
+  - first:
+      213: 8640356709790447337
+    second: __status_effect_01__KO_10
+  - first:
+      213: -3856845717836227876
+    second: __status_effect_01__KO_11
+  - first:
+      213: -1161414857054320623
+    second: __status_effect_01__KO_12
+  - first:
+      213: -7745628910262922785
+    second: __status_effect_01__KO_13
+  - first:
+      213: 2899755243484004564
+    second: __status_effect_01__KO_14
+  - first:
+      213: 965209857549813780
+    second: __status_effect_01__KO_15
   externalObjects: {}
   serializedVersion: 10
   mipmaps:
@@ -40,7 +88,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -60,7 +108,43 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 1024
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -72,7 +156,343 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: __status_effect_01__KO_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1176
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29c0ef6d68f1fe9e0800000000000000
+      internalID: -1590017479445443438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: __status_effect_01__KO_1
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 1176
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b07b0d367d0ebc730800000000000000
+      internalID: 4020554308055512843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: __status_effect_01__KO_2
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 1176
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5936cf81e8874d6f0800000000000000
+      internalID: -660770693616737387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: __status_effect_01__KO_3
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 1176
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9542a4a3249fee40800000000000000
+      internalID: 5687927735199090077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: __status_effect_01__KO_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 784
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29054123ec53acc80800000000000000
+      internalID: -8301763803384360814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: __status_effect_01__KO_5
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 784
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 085a9a69649327580800000000000000
+      internalID: -8830932943981927040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: __status_effect_01__KO_6
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 784
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 178cd0e9c68c71aa0800000000000000
+      internalID: -6190258793963730831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: __status_effect_01__KO_7
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 784
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0a383f12528d9b80800000000000000
+      internalID: -8386403641871287793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: __status_effect_01__KO_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 392
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ced50689064b8a90800000000000000
+      internalID: -7310672563388686653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: __status_effect_01__KO_9
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 392
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 386404974fcb5ecd0800000000000000
+      internalID: -2529407857506367869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: __status_effect_01__KO_10
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 392
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e6f8b326a6b8e770800000000000000
+      internalID: 8640356709790447337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: __status_effect_01__KO_11
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 392
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cda92ea014bb97ac0800000000000000
+      internalID: -3856845717836227876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: __status_effect_01__KO_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1188a684753d1efe0800000000000000
+      internalID: -1161414857054320623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: __status_effect_01__KO_13
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 0
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd158c15b8ff18490800000000000000
+      internalID: -7745628910262922785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: __status_effect_01__KO_14
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 0
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d0c077c7000e3820800000000000000
+      internalID: 2899755243484004564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: __status_effect_01__KO_15
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 0
+        width: 670
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41846f4604d156d00800000000000000
+      internalID: 965209857549813780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
