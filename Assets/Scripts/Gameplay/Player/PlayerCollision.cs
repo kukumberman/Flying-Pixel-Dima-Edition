@@ -7,6 +7,8 @@ public class PlayerCollision : MonoBehaviour
 {
     public event Action OnBladeCollision;
 
+    public event Action OnPickupCollision;
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.TryGetComponent<BladeBehaviour>(out var blade))
@@ -15,6 +17,8 @@ public class PlayerCollision : MonoBehaviour
         }
         else if (collision.TryGetComponent<PickableItem>(out var item))
         {
+            OnPickupCollision?.Invoke();
+
             item.Pickup();
         }
     }

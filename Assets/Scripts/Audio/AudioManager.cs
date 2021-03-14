@@ -23,6 +23,11 @@ public class AudioManager : MonoBehaviour
         soundSource.PlayOneShot(tapClip);
     }
 
+    public void PlaySound(AudioClip clip)
+    {
+        soundSource.PlayOneShot(clip);
+    }
+
     public void SetMusicVolume(float value01)
     {
         musicSource.volume = value01;
