@@ -40,7 +40,7 @@ public class PaidItemButton : MonoBehaviour
         {
             mainImage.color = isSelected ? selectedColor : boughtColor;
 
-            selectLabel.text = isSelected ? "Selected" : "Select";
+            selectLabel.text = isSelected ? "Выбрано" : "Выбрать";
         }
         else
         {
