@@ -624,7 +624,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   chunkPrefabs:
   - {fileID: 7096622722316124798, guid: 7ec2012ccac856341a3b79448a6231fc, type: 3}
-  - {fileID: 7096622722316124798, guid: d22f378829d12c04caba1b60403d94bf, type: 3}
+  - {fileID: 7096622722316124798, guid: 138d4f1e72007df48a6854ab18b6867d, type: 3}
+  - {fileID: 7096622722316124798, guid: e8892da9b806d714f95e369d26fe5ce5, type: 3}
   startAmount: 2
 --- !u!4 &258670459
 Transform:
@@ -4635,7 +4636,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3043df38adde94f4d9f0168cd41fa234, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 10
+  moveSpeed: 7
 --- !u!4 &2023349016
 Transform:
   m_ObjectHideFlags: 0

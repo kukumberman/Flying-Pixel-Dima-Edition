@@ -63,7 +63,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currency:
     name: Diamonds
-    amount: 20
+    amount: 1
 --- !u!1 &3877943285340946443
 GameObject:
   m_ObjectHideFlags: 0
