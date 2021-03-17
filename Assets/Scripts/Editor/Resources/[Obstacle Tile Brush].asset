@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d393bce67784fc44a63d60c4633995e, type: 3}
+  m_Name: '[Obstacle Tile Brush]'
+  m_EditorClassIdentifier: 
+  spriteIndex: 1
+  tiles:
+  - {fileID: 11400000, guid: 092764df82e052546aea62d4176455a0, type: 2}
+  - {fileID: 11400000, guid: 7e9e5bffdba0ee94cb35cb1557bf277e, type: 2}
+  - {fileID: 11400000, guid: 52052ff7d5cc38d44abdb7eb12a2efd0, type: 2}
+  - {fileID: 11400000, guid: 35b97282283751746919ad6c39febb29, type: 2}
+  - {fileID: 11400000, guid: ae747783aaccdc74381c8b3509cd83fa, type: 2}
+  - {fileID: 11400000, guid: 125a916701db948439fb236968169efe, type: 2}
+  - {fileID: 11400000, guid: f75312cab659df543a85efd6b4baadae, type: 2}
+  - {fileID: 11400000, guid: eb0fcd1931fcae34e8dff05649cc53e1, type: 2}
+  - {fileID: 11400000, guid: cd8223e98e9fc694eaf12f0636c0774f, type: 2}
+  - {fileID: 11400000, guid: b75a01fdc13eba647b1a421f063bfee0, type: 2}
+  - {fileID: 11400000, guid: f5ac137a68ad0074786195c5447c8b04, type: 2}
+  - {fileID: 11400000, guid: dfe01fddb09532d47b63b8efdb18b9c0, type: 2}
