@@ -1,0 +1,123 @@
+using System;
+using Core;
+using Game.Core.UI;
+using Game.States;
+using Game.UI.Hud;
+using Injection;
+using FlyingPixel.Managers;
+using FlyingPixel.States;
+using UnityEngine;
+using UnityEngine.UI;
+using Game.Managers;
+
+namespace FlyingPixel.UI
+{
+    public sealed class MainMenuHudModel : Observable
+    {
+        public Sprite AudioIconSprite;
+    }
+    
+    public sealed class MainMenuHudView : BaseHudWithModel<MainMenuHudModel>
+    {
+        public event Action OnPlayButtonClicked;
+        public event Action OnAboutButtonClicked;
+        public event Action OnAudioButtonClicked;
+
+        [SerializeField] private Button _btnPlay;
+        [SerializeField] private Button _btnAbout;
+        [SerializeField] private Button _btnExit;
+        [SerializeField] private Button _btnAudio;
+
+        [Space]
+        [SerializeField] private Image _imgAudio;
+
+        protected override void OnEnable()
+        {
+            _btnPlay.onClick.AddListener(ButtonPlayClickHandler);
+            _btnAbout.onClick.AddListener(ButtonAboutClickHandler);
+            _btnExit.onClick.AddListener(ButtonExitClickHandler);
+            _btnAudio.onClick.AddListener(ButtonAudioClickHandler);
+        }
+
+        protected override void OnDisable()
+        {
+            _btnPlay.onClick.RemoveListener(ButtonPlayClickHandler);
+            _btnAbout.onClick.RemoveListener(ButtonAboutClickHandler);
+            _btnExit.onClick.RemoveListener(ButtonExitClickHandler);
+            _btnAudio.onClick.RemoveListener(ButtonAudioClickHandler);
+        }
+
+        protected override void OnModelChanged(MainMenuHudModel model)
+        {
+            _imgAudio.sprite = model.AudioIconSprite;
+        }
+
+        private void ButtonPlayClickHandler()
+        {
+            OnPlayButtonClicked.SafeInvoke();
+        }
+
+        private void ButtonAboutClickHandler()
+        {
+            OnAboutButtonClicked.SafeInvoke();
+        }
+
+        private void ButtonExitClickHandler()
+        {
+            Application.Quit();
+        }
+
+        private void ButtonAudioClickHandler()
+        {
+            OnAudioButtonClicked.SafeInvoke();
+        }
+    }
+
+    public sealed class MainMenuHudMediator : Mediator<MainMenuHudView>
+    {
+        [Inject] private FlyingPixelGameModel _gameModel;
+        [Inject] private GameStateManager _gameStateManager;
+        [Inject] private FlyingPixelSpriteManager _spriteManager;
+        [Inject] private HudManager _hudManager;
+
+        private MainMenuHudModel _hudModel;
+
+        protected override void Show()
+        {
+            _view.OnPlayButtonClicked += View_OnPlayButtonClicked;
+            _view.OnAboutButtonClicked += View_OnAboutButtonClicked;
+            _view.OnAudioButtonClicked += View_OnAudioButtonClicked;
+
+            _hudModel = new MainMenuHudModel();
+            _hudModel.AudioIconSprite = _spriteManager.GetAudioIconSprite(_gameModel.AudioEnabled);
+
+            _view.Model = _hudModel;
+        }
+
+        protected override void Hide()
+        {
+            _view.OnPlayButtonClicked -= View_OnPlayButtonClicked;
+            _view.OnAboutButtonClicked -= View_OnAboutButtonClicked;
+            _view.OnAudioButtonClicked -= View_OnAudioButtonClicked;
+        }
+
+        private void View_OnPlayButtonClicked()
+        {
+            _gameStateManager.SwitchToState(new LobbyState());
+        }
+
+        private void View_OnAboutButtonClicked()
+        {
+            _hudManager.ShowAdditional<AboutWindowHudMediator>();
+        }
+
+        private void View_OnAudioButtonClicked()
+        {
+            _gameModel.AudioEnabled = !_gameModel.AudioEnabled;
+            _gameModel.Save();
+
+            _hudModel.AudioIconSprite = _spriteManager.GetAudioIconSprite(_gameModel.AudioEnabled);
+            _hudModel.SetChanged();
+        }
+    }
+}

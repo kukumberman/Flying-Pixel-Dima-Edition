@@ -33,7 +33,7 @@ namespace Game
             context.Install(_timer);
             context.ApplyInstall();
 
-            GameState next = null;
+            GameState next = new FlyingPixel.States.GameInitializeState();
             context.Get<GameStateManager>().SwitchToState(next);
 
             Context = context;

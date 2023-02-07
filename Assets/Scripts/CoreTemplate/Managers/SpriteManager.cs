@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Game.Managers
 {
-    public sealed class SpriteManager
+    public class SpriteManager
     {
         public Sprite GetSprite(string name)
         {

@@ -1,0 +1,49 @@
+{
+  "AudioEnabledByDefault": true,
+  "StartCoins": 100,
+  "StartDiamonds": 10,
+  "BodySkins": [
+    { "Id": "body_blue", "Price": 0 },
+    { "Id": "body_green", "Price": 0 },
+    { "Id": "body_pink", "Price": 0 },
+    { "Id": "body_purple", "Price": 0 },
+    { "Id": "body_red", "Price": 0 },
+    { "Id": "body_yellow", "Price": 0 },
+    { "Id": "body_blue_spots", "Price": 100 },
+    { "Id": "body_blue_stripes", "Price": 100 },
+    { "Id": "body_green_spots", "Price": 100 },
+    { "Id": "body_green_stripes", "Price": 100 },
+    { "Id": "body_pink_spots", "Price": 100 },
+    { "Id": "body_pink_stripes", "Price": 100 },
+    { "Id": "body_puple_spots", "Price": 100 },
+    { "Id": "body_purple_stripes", "Price": 100 },
+    { "Id": "body_red_spots", "Price": 100 },
+    { "Id": "body_red_stripes", "Price": 100 },
+    { "Id": "body_yellow_spots", "Price": 100 },
+    { "Id": "body_yellow_stripes", "Price": 100 }
+  ],
+  "EyesSkins": [
+    { "Id": "eyes_two_eyes_1", "Price": 0 },
+    { "Id": "eyes_two_eyes_2", "Price": 100 },
+    { "Id": "eyes_two_eyes_3", "Price": 100 },
+    { "Id": "eyes_two_eyes_4", "Price": 100 },
+    { "Id": "eyes_two_eyes_5", "Price": 100 },
+    { "Id": "eyes_two_eyes_6", "Price": 100 },
+    { "Id": "eyes_two_eyes_7", "Price": 100 }
+  ],
+  "MouthSkins": [
+    { "Id": "mouth_mouth_01", "Price": 0 },
+    { "Id": "mouth_mouth_02", "Price": 100 },
+    { "Id": "mouth_mouth_03", "Price": 100 },
+    { "Id": "mouth_mouth_04", "Price": 100 },
+    { "Id": "mouth_mouth_05", "Price": 100 },
+    { "Id": "mouth_mouth_06", "Price": 100 },
+    { "Id": "mouth_mouth_07", "Price": 100 },
+    { "Id": "mouth_mouth_08", "Price": 100 },
+    { "Id": "mouth_mouth_09", "Price": 100 }
+  ],
+  "HorizontalSpeed": 7,
+  "VerticalFrequency": 4,
+  "PickupCoinsAmount": 10,
+  "PickupDiamondsAmount": 1
+}
