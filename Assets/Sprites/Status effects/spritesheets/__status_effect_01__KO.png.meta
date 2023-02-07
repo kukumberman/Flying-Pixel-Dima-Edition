@@ -51,7 +51,7 @@ TextureImporter:
       213: 965209857549813780
     second: __status_effect_01__KO_15
   externalObjects: {}
-  serializedVersion: 10
+  serializedVersion: 11
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -71,6 +71,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -79,9 +81,9 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: -1
-    aniso: -1
-    mipBias: -100
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -102,9 +104,13 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -503,6 +509,23 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      __status_effect_01__KO_14: 2899755243484004564
+      __status_effect_01__KO_6: -6190258793963730831
+      __status_effect_01__KO_11: -3856845717836227876
+      __status_effect_01__KO_5: -8830932943981927040
+      __status_effect_01__KO_8: -7310672563388686653
+      __status_effect_01__KO_9: -2529407857506367869
+      __status_effect_01__KO_1: 4020554308055512843
+      __status_effect_01__KO_13: -7745628910262922785
+      __status_effect_01__KO_2: -660770693616737387
+      __status_effect_01__KO_7: -8386403641871287793
+      __status_effect_01__KO_10: 8640356709790447337
+      __status_effect_01__KO_0: -1590017479445443438
+      __status_effect_01__KO_15: 965209857549813780
+      __status_effect_01__KO_12: -1161414857054320623
+      __status_effect_01__KO_4: -8301763803384360814
+      __status_effect_01__KO_3: 5687927735199090077
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

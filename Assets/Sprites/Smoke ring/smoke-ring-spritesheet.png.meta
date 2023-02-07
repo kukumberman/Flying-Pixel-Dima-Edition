@@ -87,7 +87,7 @@ TextureImporter:
       213: -2399866283882617249
     second: smoke-ring-spritesheet_13
   externalObjects: {}
-  serializedVersion: 10
+  serializedVersion: 11
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -107,6 +107,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -115,9 +117,9 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: -1
-    aniso: -1
-    mipBias: -100
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -138,9 +140,13 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -497,6 +503,21 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      smoke-ring-spritesheet_11: 1535243274675902101
+      smoke-ring-spritesheet_10: -4994214759090494187
+      smoke-ring-spritesheet_1: 5838829254765811289
+      smoke-ring-spritesheet_4: -7209708253510106702
+      smoke-ring-spritesheet_9: 3429861558021499401
+      smoke-ring-spritesheet_2: 9196786633957775844
+      smoke-ring-spritesheet_0: -1597659654549133117
+      smoke-ring-spritesheet_7: -2937295232539240978
+      smoke-ring-spritesheet_8: -7962776395993795827
+      smoke-ring-spritesheet_13: -2399866283882617249
+      smoke-ring-spritesheet_3: 7425637657076445976
+      smoke-ring-spritesheet_12: 171997359282105083
+      smoke-ring-spritesheet_6: -2788955608503412905
+      smoke-ring-spritesheet_5: -6081109366235876020
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0
