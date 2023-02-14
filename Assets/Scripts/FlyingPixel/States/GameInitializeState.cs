@@ -26,6 +26,7 @@ namespace FlyingPixel.States
             _context.Install(_config);
             _context.Install(_gameModel);
             _context.Install(new FlyingPixelSpriteManager());
+            _context.Install(new Managers.SkinManager());
             _context.ApplyInstall();
 
             GameState next = GetNextState();
@@ -48,8 +49,6 @@ namespace FlyingPixel.States
             {
                 case StateType.MainMenu:
                     return new MainMenuState();
-                case StateType.Lobby:
-                    return new LobbyState();
                 case StateType.Gameplay:
                     return new GameplayState();
                 default:

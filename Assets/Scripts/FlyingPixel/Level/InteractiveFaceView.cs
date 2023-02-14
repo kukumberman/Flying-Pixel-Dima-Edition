@@ -6,6 +6,9 @@ namespace FlyingPixel.Level
     {
         [SerializeField] private int _radius;
 
+        [SerializeField] private bool _enableSmoothness;
+        [SerializeField] private float _smoothnessFactor = 1;
+
         [SerializeField] private Transform _eyeLeft;
         [SerializeField] private Transform _eyeRight;
         [SerializeField] private Transform _eyesCenter;
@@ -41,8 +44,11 @@ namespace FlyingPixel.Level
 
         private void UpdateEyesPosition(Vector2 direction)
         {
-            _eyeLeft.localPosition = _eyeLeftBasePosition + direction * _radius;
-            _eyeRight.localPosition = _eyeRightBasePosition + direction * _radius;
+            var targetLeft = _eyeLeftBasePosition + direction * _radius;
+            var targetRight = _eyeRightBasePosition + direction * _radius;
+            var smoothFactor = _smoothnessFactor * Time.deltaTime * 50;
+            _eyeLeft.localPosition = !_enableSmoothness ? targetLeft : Vector3.Lerp(_eyeLeft.localPosition, targetLeft, smoothFactor);
+            _eyeRight.localPosition = !_enableSmoothness ? targetRight : Vector3.Lerp(_eyeRight.localPosition, targetRight, smoothFactor);
         }
     }
 }

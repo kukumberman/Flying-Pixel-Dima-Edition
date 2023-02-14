@@ -20,10 +20,12 @@ namespace FlyingPixel.UI
     public sealed class MainMenuHudView : BaseHudWithModel<MainMenuHudModel>
     {
         public event Action OnPlayButtonClicked;
+        public event Action OnShopButtonClicked;
         public event Action OnAboutButtonClicked;
         public event Action OnAudioButtonClicked;
 
         [SerializeField] private Button _btnPlay;
+        [SerializeField] private Button _btnShop;
         [SerializeField] private Button _btnAbout;
         [SerializeField] private Button _btnExit;
         [SerializeField] private Button _btnAudio;
@@ -34,6 +36,7 @@ namespace FlyingPixel.UI
         protected override void OnEnable()
         {
             _btnPlay.onClick.AddListener(ButtonPlayClickHandler);
+            _btnShop.onClick.AddListener(ButtonShopClickHandler);
             _btnAbout.onClick.AddListener(ButtonAboutClickHandler);
             _btnExit.onClick.AddListener(ButtonExitClickHandler);
             _btnAudio.onClick.AddListener(ButtonAudioClickHandler);
@@ -42,6 +45,7 @@ namespace FlyingPixel.UI
         protected override void OnDisable()
         {
             _btnPlay.onClick.RemoveListener(ButtonPlayClickHandler);
+            _btnShop.onClick.RemoveListener(ButtonShopClickHandler);
             _btnAbout.onClick.RemoveListener(ButtonAboutClickHandler);
             _btnExit.onClick.RemoveListener(ButtonExitClickHandler);
             _btnAudio.onClick.RemoveListener(ButtonAudioClickHandler);
@@ -55,6 +59,11 @@ namespace FlyingPixel.UI
         private void ButtonPlayClickHandler()
         {
             OnPlayButtonClicked.SafeInvoke();
+        }
+
+        private void ButtonShopClickHandler()
+        {
+            OnShopButtonClicked.SafeInvoke();
         }
 
         private void ButtonAboutClickHandler()
@@ -85,6 +94,7 @@ namespace FlyingPixel.UI
         protected override void Show()
         {
             _view.OnPlayButtonClicked += View_OnPlayButtonClicked;
+            _view.OnShopButtonClicked += View_OnShopButtonClicked;
             _view.OnAboutButtonClicked += View_OnAboutButtonClicked;
             _view.OnAudioButtonClicked += View_OnAudioButtonClicked;
 
@@ -97,13 +107,19 @@ namespace FlyingPixel.UI
         protected override void Hide()
         {
             _view.OnPlayButtonClicked -= View_OnPlayButtonClicked;
+            _view.OnShopButtonClicked -= View_OnShopButtonClicked;
             _view.OnAboutButtonClicked -= View_OnAboutButtonClicked;
             _view.OnAudioButtonClicked -= View_OnAudioButtonClicked;
         }
 
         private void View_OnPlayButtonClicked()
         {
-            _gameStateManager.SwitchToState(new LobbyState());
+            _gameStateManager.SwitchToState(new GameplayState());
+        }
+
+        private void View_OnShopButtonClicked()
+        {
+            _hudManager.ShowAdditional<ShopWindowHudMediator>();
         }
 
         private void View_OnAboutButtonClicked()

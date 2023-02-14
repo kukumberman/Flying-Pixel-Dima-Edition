@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Game.Config;
 
 namespace FlyingPixel.Config
@@ -9,9 +10,9 @@ namespace FlyingPixel.Config
         public int StartCoins;
         public int StartDiamonds;
         
-        public ConfigSkin[] BodySkins;
-        public ConfigSkin[] EyesSkins;
-        public ConfigSkin[] MouthSkins;
+        public List<ConfigSkin> BodySkins;
+        public List<ConfigSkin> EyesSkins;
+        public List<ConfigSkin> MouthSkins;
 
         public float HorizontalSpeed;
         public float VerticalFrequency;

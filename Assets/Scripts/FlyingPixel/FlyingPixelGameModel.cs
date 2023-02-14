@@ -16,6 +16,10 @@ namespace FlyingPixel
 
         public int MaxScore;
 
+        public string SelectedBody;
+        public string SelectedEyes;
+        public string SelectedMouth;
+
         public List<string> BodyIds;
         public List<string> EyesIds;
         public List<string> MouthIds;
@@ -37,9 +41,13 @@ namespace FlyingPixel
             BodyIds = new List<string>(SelectDefaultSkinsIds(config.BodySkins));
             EyesIds = new List<string>(SelectDefaultSkinsIds(config.EyesSkins));
             MouthIds = new List<string>(SelectDefaultSkinsIds(config.MouthSkins));
+
+            SelectedBody = BodyIds[0];
+            SelectedEyes = EyesIds[0];
+            SelectedMouth = MouthIds[0];
         }
 
-        private static IEnumerable<string> SelectDefaultSkinsIds(ConfigSkin[] skins)
+        private static IEnumerable<string> SelectDefaultSkinsIds(IEnumerable<ConfigSkin> skins)
         {
             return skins.Where(skin => skin.IsDefault()).Select(skin => skin.Id);
         }
