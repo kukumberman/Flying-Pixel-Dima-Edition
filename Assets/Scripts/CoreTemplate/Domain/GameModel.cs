@@ -9,7 +9,7 @@ namespace Game.Domain
 {
     public abstract class GameModel : Observable
     {
-        private const string SAVE_KEY = "model";
+        private const string SAVE_KEY = "save.json";
 
         //test
         private static readonly ISaveSystem SAVE_SYSTEM = new FileSaveSystem();
