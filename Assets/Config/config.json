@@ -1,5 +1,5 @@
 {
-  "AudioEnabledByDefault": true,
+  "AudioEnabledByDefault": false,
   "StartCoins": 100,
   "StartDiamonds": 10,
   "BodySkins": [
