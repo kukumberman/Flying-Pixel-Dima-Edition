@@ -54,12 +54,16 @@ namespace FlyingPixel.UI
     public sealed class GameplayHudMediator : Mediator<GameplayHudView>
     {
         [Inject] private HudManager _hudManager;
+        [Inject] private PlayerController _playerController;
 
         private GameplayHudModel _model;
 
         protected override void Show()
         {
             _view.OnPauseButtonClicked += View_OnPauseButtonClicked;
+
+            _playerController.OnCurrencyChanged += PlayerController_OnCurrencyChanged;
+            _playerController.OnScoreChanged += PlayerController_OnScoreChanged;
 
             _model = new GameplayHudModel
             {
@@ -74,11 +78,27 @@ namespace FlyingPixel.UI
         protected override void Hide()
         {
             _view.OnPauseButtonClicked -= View_OnPauseButtonClicked;
+
+            _playerController.OnCurrencyChanged -= PlayerController_OnCurrencyChanged;
+            _playerController.OnScoreChanged -= PlayerController_OnScoreChanged;
         }
 
         private void View_OnPauseButtonClicked()
         {
             _hudManager.ShowAdditional<PauseHudMediator>();
+        }
+
+        private void PlayerController_OnCurrencyChanged()
+        {
+            _model.Coins = _playerController.Coins;
+            _model.Diamonds = _playerController.Diamonds;
+            _model.SetChanged();
+        }
+
+        private void PlayerController_OnScoreChanged()
+        {
+            _model.Score = _playerController.Score;
+            _model.SetChanged();
         }
     }
 }

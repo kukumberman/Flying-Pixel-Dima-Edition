@@ -23,6 +23,7 @@ public class ObstacleBehaviour : MonoBehaviour
 
     public void OnUpdate()
     {
+        blade.Rotate();
         blade.MoveTowards(currentPoint.position, moveSpeed);
 
         ValidateBladePosition();

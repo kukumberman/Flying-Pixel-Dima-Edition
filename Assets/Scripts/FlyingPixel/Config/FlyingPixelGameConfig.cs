@@ -14,9 +14,6 @@ namespace FlyingPixel.Config
         public List<ConfigSkin> EyesSkins;
         public List<ConfigSkin> MouthSkins;
 
-        public float HorizontalSpeed;
-        public float VerticalFrequency;
-        
         public int PickupCoinsAmount;
         public int PickupDiamondsAmount;
     }

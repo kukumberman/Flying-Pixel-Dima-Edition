@@ -42,8 +42,6 @@
     { "Id": "mouth_mouth_08", "Price": 160 },
     { "Id": "mouth_mouth_09", "Price": 170 }
   ],
-  "HorizontalSpeed": 7,
-  "VerticalFrequency": 4,
   "PickupCoinsAmount": 10,
   "PickupDiamondsAmount": 1
 }

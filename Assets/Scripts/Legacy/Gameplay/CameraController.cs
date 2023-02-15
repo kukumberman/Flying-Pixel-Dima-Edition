@@ -35,7 +35,7 @@ public class CameraController : MonoBehaviour
     }
 
     // -1: returns left side, 1: returns right side
-    public Vector3 GetSidePosition(int x)
+    public Vector3 GetSidePosition(int x, float z = 0)
     {
         if (!isCalculated)
         {
@@ -43,6 +43,9 @@ public class CameraController : MonoBehaviour
             Calculate();
         }
 
-        return transform.position + Vector3.right * cameraWidth * 0.5f * x;
+        var selfPosition = transform.position;
+        selfPosition.z = z;
+
+        return selfPosition + Vector3.right * cameraWidth * 0.5f * x;
     }
 }

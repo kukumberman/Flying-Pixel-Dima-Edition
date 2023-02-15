@@ -87,6 +87,8 @@ namespace FlyingPixel.Managers
                 default:
                     break;
             }
+
+            _gameModel.Save();
         }
 
         public bool IsSkinPurchased(SkinSectionType type, string id)

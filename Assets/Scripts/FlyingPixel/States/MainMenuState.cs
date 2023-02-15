@@ -13,7 +13,7 @@ namespace FlyingPixel.States
 
         public override void Initialize()
         {
-            _levelView.PlayerView.gameObject.SetActive(false);
+            _levelView.PlayerView.Display(false);
 
             _hudManager.ShowAdditional<MainMenuHudMediator>();
         }

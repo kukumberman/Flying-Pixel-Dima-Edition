@@ -1,12 +1,12 @@
+using Game.Core;
 using Game.Managers;
 using Game.States;
 using Injection;
 using FlyingPixel.Enums;
 using FlyingPixel.Level;
 using FlyingPixel.UI;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace FlyingPixel.States
 {
@@ -15,18 +15,49 @@ namespace FlyingPixel.States
         [Inject] private HudManager _hudManager;
         [Inject] private LevelView _levelView;
         [Inject] private Managers.SkinManager _skinManager;
+        [Inject] private PauseManager _pauseManager;
+        [Inject] private FlyingPixelGameModel _gameModel;
+        [Inject] private Timer _timer;
+        [Inject] private Context _context;
+
+        private PlayerController _playerController;
+        private Managers.ChunkManager _chunkManager;
 
         public override void Initialize()
         {
-            _levelView.PlayerView.gameObject.SetActive(true);
+            _chunkManager = new();
+
+            var playerView = _levelView.PlayerView;
+            playerView.Display(true);
+            playerView.ShowHeadAnimation(false);
+
+            _playerController = new PlayerController(playerView);
+
+            _playerController.OnObstacleCollision += PlayerController_OnObstacleCollision;
+
+            _context.Install(_playerController);
+            _context.Install(_chunkManager);
+            _context.ApplyInstall();
 
             UpdateSkin();
 
             _hudManager.ShowAdditional<GameplayHudMediator>();
+
+            _timer.TICK += Timer_TICK;
+            _timer.ONE_SECOND_TICK += Timer_ONE_SECOND_TICK;
+
+            _chunkManager.Initialize();
+            _chunkManager.Spawn();
         }
 
         public override void Dispose()
         {
+            _chunkManager.Dispose();
+            _playerController.Dispose();
+
+            _timer.TICK -= Timer_TICK;
+            _timer.ONE_SECOND_TICK -= Timer_ONE_SECOND_TICK;
+
             _hudManager.HideAdditional<GameplayHudMediator>();
         }
 
@@ -39,6 +70,76 @@ namespace FlyingPixel.States
             var mouth = _skinManager.GetSelectedSprite(SkinSectionType.Mouth);
 
             skin.UpdateSkin(body, eyes, mouth);
+        }
+
+        private void PlayerController_OnObstacleCollision()
+        {
+            if (_playerController.IsDead)
+            {
+                return;
+            }
+            
+            _playerController.View.ShowHeadAnimation(true);
+
+            //todo
+            //play music
+
+            if (_gameModel.Diamonds >= _playerController.GetPrice())
+            {
+                _hudManager.ShowAdditional<GameplayFailureHudMediator>();
+            }
+            else
+            {
+                //display menu (2 buttons: restart + main menu)
+            }
+        }
+
+        private void Timer_TICK()
+        {
+            if (_pauseManager.IsPaused)
+            {
+                return;
+            }
+
+            _chunkManager.UpdateChunks();
+
+            if (_playerController.IsDead)
+            {
+                return;
+            }
+
+            _chunkManager.TranslateChunks();
+
+            _playerController.DoUpdate();
+
+            var inputAllowed = !EventSystem.current.IsPointerOverGameObject();
+
+            if (KeyPressed() && inputAllowed)
+            {
+                _playerController.TeleportToShadow();
+            }
+        }
+
+        private void Timer_ONE_SECOND_TICK()
+        {
+            if (_pauseManager.IsPaused)
+            {
+                return;
+            }
+
+            if (_playerController.IsDead)
+            {
+                return;
+            }
+
+            _playerController.Score += 1;
+
+            _chunkManager.TrySpawnNewChunk();
+        }
+
+        private bool KeyPressed()
+        {
+            return Input.GetKeyDown(KeyCode.Mouse0);
         }
     }
 }

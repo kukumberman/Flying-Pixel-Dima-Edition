@@ -9,12 +9,14 @@ using FlyingPixel.States;
 using UnityEngine;
 using UnityEngine.UI;
 using Game.Managers;
+using Text = TMPro.TextMeshProUGUI;
 
 namespace FlyingPixel.UI
 {
     public sealed class MainMenuHudModel : Observable
     {
         public Sprite AudioIconSprite;
+        public int MaxScore;
     }
     
     public sealed class MainMenuHudView : BaseHudWithModel<MainMenuHudModel>
@@ -32,6 +34,8 @@ namespace FlyingPixel.UI
 
         [Space]
         [SerializeField] private Image _imgAudio;
+
+        [SerializeField] private Text _txtMaxScore;
 
         protected override void OnEnable()
         {
@@ -54,6 +58,7 @@ namespace FlyingPixel.UI
         protected override void OnModelChanged(MainMenuHudModel model)
         {
             _imgAudio.sprite = model.AudioIconSprite;
+            _txtMaxScore.text = $"{model.MaxScore}";
         }
 
         private void ButtonPlayClickHandler()
@@ -99,6 +104,7 @@ namespace FlyingPixel.UI
             _view.OnAudioButtonClicked += View_OnAudioButtonClicked;
 
             _hudModel = new MainMenuHudModel();
+            _hudModel.MaxScore = _gameModel.MaxScore;
             _hudModel.AudioIconSprite = _spriteManager.GetAudioIconSprite(_gameModel.AudioEnabled);
 
             _view.Model = _hudModel;

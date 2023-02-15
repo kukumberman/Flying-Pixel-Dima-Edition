@@ -9,7 +9,7 @@ public class BladeBehaviour : MonoBehaviour
 
     private float angle = 0;
 
-    private void Update()
+    public void Rotate()
     {
         angle += rotateSpeed * Time.deltaTime;
 
