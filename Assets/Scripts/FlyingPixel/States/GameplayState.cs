@@ -88,8 +88,6 @@ namespace FlyingPixel.States
                 return;
             }
             
-            _playerController.View.ShowHeadAnimation(true);
-
             //todo
             //play music
 
