@@ -27,6 +27,7 @@ namespace FlyingPixel.States
             _context.Install(_gameModel);
             _context.Install(new FlyingPixelSpriteManager());
             _context.Install(new Managers.SkinManager());
+            _context.Install(new PauseManager());
             _context.ApplyInstall();
 
             GameState next = GetNextState();
