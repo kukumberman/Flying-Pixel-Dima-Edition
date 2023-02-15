@@ -619,6 +619,19 @@ MonoBehaviour:
   LegacyChunkSpawner: {fileID: 642223234}
   LegacyCameraController: {fileID: 700058996}
   ChunkMoveSpeed: 6
+  LegacyParallaxBackground: {fileID: 1891742432}
+--- !u!114 &1891742432 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2150846502276280497, guid: f804b6185665525488c59d5551276f20,
+    type: 3}
+  m_PrefabInstance: {fileID: 653948567}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1b29190dd21c194fa1f5b89a2302da8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1900634048
 GameObject:
   m_ObjectHideFlags: 0

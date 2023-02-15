@@ -15,5 +15,8 @@ namespace FlyingPixel.Level
 
         [SerializeField]
         public float ChunkMoveSpeed = 1;
+
+        [SerializeField]
+        public BackgroundScroller LegacyParallaxBackground;
     }
 }

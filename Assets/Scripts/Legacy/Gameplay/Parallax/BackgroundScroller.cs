@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class BackgroundScroller : MonoBehaviour
 {
+    public bool IsPlaying = true;
+
     [SerializeField] private float speedMultiplier = 1;
     [SerializeField] private BackgroundLayer[] layers = null;
 
@@ -29,6 +31,11 @@ public class BackgroundScroller : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (!IsPlaying)
+        {
+            return;
+        }
+        
         for (int i = 0; i < layers.Length; i++)
         {
             var layer = layers[i];

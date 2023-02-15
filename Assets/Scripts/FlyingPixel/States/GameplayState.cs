@@ -48,10 +48,14 @@ namespace FlyingPixel.States
 
             _chunkManager.Initialize();
             _chunkManager.Spawn();
+
+            _pauseManager.OnPauseChanged += PauseManager_OnPauseChanged;
         }
 
         public override void Dispose()
         {
+            _pauseManager.OnPauseChanged -= PauseManager_OnPauseChanged;
+
             _chunkManager.Dispose();
             _playerController.Dispose();
 
@@ -59,6 +63,11 @@ namespace FlyingPixel.States
             _timer.ONE_SECOND_TICK -= Timer_ONE_SECOND_TICK;
 
             _hudManager.HideAdditional<GameplayHudMediator>();
+        }
+
+        private void PauseManager_OnPauseChanged()
+        {
+            _levelView.LegacyParallaxBackground.IsPlaying = !_pauseManager.IsPaused;
         }
 
         private void UpdateSkin()

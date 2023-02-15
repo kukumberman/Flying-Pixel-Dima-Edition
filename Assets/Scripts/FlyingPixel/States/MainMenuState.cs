@@ -14,6 +14,7 @@ namespace FlyingPixel.States
         public override void Initialize()
         {
             _levelView.PlayerView.Display(false);
+            _levelView.LegacyParallaxBackground.IsPlaying = true;
 
             _hudManager.ShowAdditional<MainMenuHudMediator>();
         }
