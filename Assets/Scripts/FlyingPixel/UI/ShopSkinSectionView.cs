@@ -33,7 +33,8 @@ namespace FlyingPixel.UI
         [SerializeField] private Text _txtTitle;
         [SerializeField] private Text _txtCounter;
         [SerializeField] private Image _imgSkin;
-        
+        [SerializeField] private Image _imgSkinOutline;
+
         [Space]
         [SerializeField] private Button _btnNext;
         [SerializeField] private Button _btnPrev;
@@ -68,6 +69,7 @@ namespace FlyingPixel.UI
             _txtTitle.text = model.Title;
             _txtCounter.text = $"{model.SkinIndex + 1} / {model.MaxCount}";
             _imgSkin.sprite = model.Sprite;
+            _imgSkinOutline.sprite = model.Sprite;
 
             _containerPrice.SetActive(!model.IsPurchased);
             _containerDefault.SetActive(model.IsPurchased);
