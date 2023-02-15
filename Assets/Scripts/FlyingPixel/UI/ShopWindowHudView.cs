@@ -224,6 +224,9 @@ namespace FlyingPixel.UI
             {
                 _skinManager.SetSelectedSkin(model.SectionType, model.CfgSkin.Id);
 
+                _shopModel.SkinResetAvailable = IsSkinResetAvailable();
+                _shopModel.SetChanged();
+
                 foreach (var sectionModel in _sectionModels)
                 {
                     UpdateSectionModel(sectionModel);
@@ -238,6 +241,7 @@ namespace FlyingPixel.UI
             if (purchasedSuccessfully)
             {
                 _shopModel.Coins = _gameModel.Coins;
+                _shopModel.SkinResetAvailable = IsSkinResetAvailable();
                 _shopModel.SetChanged();
 
                 foreach (var sectionModel in _sectionModels)
