@@ -16,6 +16,7 @@ namespace FlyingPixel.Level
         [Space]
         [SerializeField] private GameObject _headAnimation;
         [SerializeField] private Transform _body;
+        [SerializeField] private WobbleRotator _wobbleRotator;
 
         [Space]
         [SerializeField] public float Amplitude;
@@ -28,6 +29,11 @@ namespace FlyingPixel.Level
         {
             Shadow.gameObject.SetActive(active);
             Body.gameObject.SetActive(active);
+        }
+
+        public void UseWobbleRotation(bool active)
+        {
+            _wobbleRotator.enabled = active;
         }
 
         public void UpdateSkin(Sprite body, Sprite eyes, Sprite mouth)

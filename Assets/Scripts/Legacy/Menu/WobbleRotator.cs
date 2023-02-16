@@ -6,9 +6,18 @@ public class WobbleRotator : MonoBehaviour
 {
     [SerializeField] private float rotateSpeed = 2;
     [SerializeField] private float baseAngle = 0;
+    [SerializeField] private bool useBaseAngleFromTransform;
     [SerializeField] private float maxAngle = 10;
 
     private float elapsedTime = 0;
+    
+    private void Awake()
+    {
+        if (useBaseAngleFromTransform)
+        {
+            baseAngle = transform.eulerAngles.z;
+        }
+    }
 
     private void Update()
     {

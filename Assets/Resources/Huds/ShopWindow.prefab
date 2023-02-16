@@ -830,6 +830,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5501205054963147119}
   - component: {fileID: 8026713184908752680}
+  - component: {fileID: 2569218888147058618}
   m_Layer: 5
   m_Name: '[Player Skin Image View]'
   m_TagString: Untagged
@@ -856,9 +857,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 100, y: 0}
+  m_AnchoredPosition: {x: 287, y: 0}
   m_SizeDelta: {x: 503, y: 509}
-  m_Pivot: {x: 0, y: 0.5}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8026713184908752680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -874,6 +875,22 @@ MonoBehaviour:
   _imgBody: {fileID: 489759146516152718}
   _imgEyes: {fileID: 8557943781278995165}
   _imgMouth: {fileID: 8663006306985018533}
+--- !u!114 &2569218888147058618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4773798868143784643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 550282672b6a6434ba3b6e35fe69962f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rotateSpeed: 2
+  baseAngle: 0
+  useBaseAngleFromTransform: 0
+  maxAngle: 5
 --- !u!1 &5331744543110900809
 GameObject:
   m_ObjectHideFlags: 0

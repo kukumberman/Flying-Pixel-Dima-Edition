@@ -31,6 +31,7 @@ namespace FlyingPixel.States
             var playerView = _levelView.PlayerView;
             playerView.Display(true);
             playerView.ShowHeadAnimation(false);
+            playerView.UseWobbleRotation(true);
 
             _playerController = new PlayerController(playerView);
             _playerController.ResetPosition();
@@ -78,6 +79,8 @@ namespace FlyingPixel.States
 
         private void PlayerController_OnAliveStateChanged()
         {
+            _playerController.View.UseWobbleRotation(!_playerController.IsDead);
+
             _playerController.View.ShowHeadAnimation(_playerController.IsDead);
 
             _levelView.LegacyParallaxBackground.IsPlaying = !_playerController.IsDead;
