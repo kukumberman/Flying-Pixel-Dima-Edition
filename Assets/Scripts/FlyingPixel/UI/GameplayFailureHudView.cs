@@ -122,6 +122,7 @@ namespace FlyingPixel.UI
             _chunkManager.Clear();
             _chunkManager.Spawn();
 
+            _playerController.ResetPosition();
             _playerController.IsDead = false;
 
             HideSelf();

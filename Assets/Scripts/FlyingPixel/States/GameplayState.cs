@@ -32,6 +32,7 @@ namespace FlyingPixel.States
             playerView.ShowHeadAnimation(false);
 
             _playerController = new PlayerController(playerView);
+            _playerController.ResetPosition();
 
             _playerController.OnObstacleCollision += PlayerController_OnObstacleCollision;
 

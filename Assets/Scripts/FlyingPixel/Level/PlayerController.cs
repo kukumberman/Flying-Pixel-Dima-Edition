@@ -105,5 +105,11 @@ namespace FlyingPixel
         {
             return (int)Math.Pow(2, _deathCounter - 1);
         }
+
+        public void ResetPosition()
+        {
+            _elapsedTime = 0;
+            View.Body.localPosition = Vector3.zero;
+        }
     }
 }

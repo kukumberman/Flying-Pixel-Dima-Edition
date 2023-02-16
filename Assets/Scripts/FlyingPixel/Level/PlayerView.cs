@@ -54,6 +54,7 @@ namespace FlyingPixel.Level
         private void OnDrawGizmos()
         {
             var pos = transform.position;
+            pos.y = 0;
 
             var a = pos + Vector3.up * Amplitude;
             var b = pos - Vector3.up * Amplitude;
