@@ -36,6 +36,7 @@ namespace FlyingPixel.States
             _playerController.ResetPosition();
 
             _playerController.OnObstacleCollision += PlayerController_OnObstacleCollision;
+            _playerController.OnAliveStateChanged += PlayerController_OnAliveStateChanged;
 
             _context.Install(_playerController);
             _context.Install(_chunkManager);
@@ -56,6 +57,9 @@ namespace FlyingPixel.States
 
         public override void Dispose()
         {
+            _playerController.OnObstacleCollision -= PlayerController_OnObstacleCollision;
+            _playerController.OnAliveStateChanged -= PlayerController_OnAliveStateChanged;
+
             _pauseManager.OnPauseChanged -= PauseManager_OnPauseChanged;
 
             _chunkManager.Dispose();
@@ -70,6 +74,13 @@ namespace FlyingPixel.States
         private void PauseManager_OnPauseChanged()
         {
             _levelView.LegacyParallaxBackground.IsPlaying = !_pauseManager.IsPaused;
+        }
+
+        private void PlayerController_OnAliveStateChanged()
+        {
+            _playerController.View.ShowHeadAnimation(_playerController.IsDead);
+
+            _levelView.LegacyParallaxBackground.IsPlaying = !_playerController.IsDead;
         }
 
         private void UpdateSkin()

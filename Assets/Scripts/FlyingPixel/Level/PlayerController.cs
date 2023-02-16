@@ -12,6 +12,7 @@ namespace FlyingPixel
         public event Action OnCurrencyChanged;
         public event Action OnScoreChanged;
         public event Action OnObstacleCollision;
+        public event Action OnAliveStateChanged;
 
         [Inject] private FlyingPixelGameConfig _config;
 
@@ -44,7 +45,7 @@ namespace FlyingPixel
                 {
                     _isDead = value;
 
-                    View.ShowHeadAnimation(_isDead);
+                    OnAliveStateChanged.SafeInvoke();
                 }
             }
         }
