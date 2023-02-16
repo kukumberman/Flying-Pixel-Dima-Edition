@@ -15,6 +15,8 @@ namespace FlyingPixel.UI
 {
     public sealed class GameplayFailureHudModel : Observable
     {
+        public bool ShowContinueOffer;
+
         public int Diamonds;
         public int Price;
     }
@@ -23,8 +25,18 @@ namespace FlyingPixel.UI
     {
         public event Action OnContinueButtonClicked;
         public event Action OnTimeElapsed;
+        public event Action OnRestartButtonClicked;
+        public event Action OnMenuButtonClicked;
 
         [SerializeField] private int _displayDurationInSeconds;
+
+        [Space]
+        [SerializeField] private GameObject _containerWithTimer;
+        [SerializeField] private GameObject _containerDefault;
+
+        [Space]
+        [SerializeField] private Button _btnRestart;
+        [SerializeField] private Button _btnMenu;
 
         [Space]
         [SerializeField] private Text _txtDiamonds;
@@ -34,7 +46,9 @@ namespace FlyingPixel.UI
 
         private float _elapsedTime;
 
-        private IEnumerator Start()
+        private Coroutine _timeOfferCoroutine;
+
+        private IEnumerator TimeOfferCoroutine()
         {
             yield return new WaitForSeconds(_displayDurationInSeconds);
 
@@ -44,15 +58,32 @@ namespace FlyingPixel.UI
         protected override void OnEnable()
         {
             _btnContinue.onClick.AddListener(ButtonContinueClickHandler);
+            _btnRestart.onClick.AddListener(ButtonRestartClickHandler);
+            _btnMenu.onClick.AddListener(ButtonMenuClickHandler);
         }
 
         protected override void OnDisable()
         {
+            if (_timeOfferCoroutine != null)
+            {
+                StopCoroutine(_timeOfferCoroutine);
+            }
+            
             _btnContinue.onClick.RemoveListener(ButtonContinueClickHandler);
+            _btnRestart.onClick.RemoveListener(ButtonRestartClickHandler);
+            _btnMenu.onClick.RemoveListener(ButtonMenuClickHandler);
         }
 
         protected override void OnModelChanged(GameplayFailureHudModel model)
         {
+            if (Model.ShowContinueOffer)
+            {
+                _timeOfferCoroutine = StartCoroutine(TimeOfferCoroutine());
+            }
+
+            _containerWithTimer.SetActive(model.ShowContinueOffer);
+            _containerDefault.SetActive(!model.ShowContinueOffer);
+
             _txtDiamonds.text = $"{model.Diamonds}";
             _txtPrice.text = $"{model.Price}";
         }
@@ -66,6 +97,16 @@ namespace FlyingPixel.UI
         private void ButtonContinueClickHandler()
         {
             OnContinueButtonClicked.SafeInvoke();
+        }
+
+        private void ButtonRestartClickHandler()
+        {
+            OnRestartButtonClicked.SafeInvoke();
+        }
+
+        private void ButtonMenuClickHandler()
+        {
+            OnMenuButtonClicked.SafeInvoke();
         }
     }
 
@@ -83,9 +124,12 @@ namespace FlyingPixel.UI
         {
             _view.OnContinueButtonClicked += View_OnContinueButtonClicked;
             _view.OnTimeElapsed += View_OnTimeElapsed;
+            _view.OnRestartButtonClicked += View_OnRestartButtonClicked;
+            _view.OnMenuButtonClicked += View_OnMenuButtonClicked;
 
             _model = new GameplayFailureHudModel
             {
+                ShowContinueOffer = _gameModel.Diamonds >= _playerController.GetPrice(),
                 Diamonds = _gameModel.Diamonds,
                 Price = _playerController.GetPrice(),
             };
@@ -97,6 +141,8 @@ namespace FlyingPixel.UI
         {
             _view.OnContinueButtonClicked -= View_OnContinueButtonClicked;
             _view.OnTimeElapsed -= View_OnTimeElapsed;
+            _view.OnRestartButtonClicked -= View_OnRestartButtonClicked;
+            _view.OnMenuButtonClicked -= View_OnMenuButtonClicked;
         }
 
         private void View_OnContinueButtonClicked()
@@ -105,6 +151,17 @@ namespace FlyingPixel.UI
         }
 
         private void View_OnTimeElapsed()
+        {
+            _model.ShowContinueOffer = false;
+            _model.SetChanged();
+        }
+
+        private void View_OnRestartButtonClicked()
+        {
+            RestartGameplay();
+        }
+
+        private void View_OnMenuButtonClicked()
         {
             BackToMainMenu();
         }

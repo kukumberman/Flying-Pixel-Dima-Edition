@@ -38,6 +38,7 @@ namespace FlyingPixel.States
 
             _playerController.OnObstacleCollision += PlayerController_OnObstacleCollision;
             _playerController.OnAliveStateChanged += PlayerController_OnAliveStateChanged;
+            _playerController.OnCurrencyChanged += PlayerController_OnCurrencyChanged;
 
             _context.Install(_playerController);
             _context.Install(_chunkManager);
@@ -60,6 +61,7 @@ namespace FlyingPixel.States
         {
             _playerController.OnObstacleCollision -= PlayerController_OnObstacleCollision;
             _playerController.OnAliveStateChanged -= PlayerController_OnAliveStateChanged;
+            _playerController.OnCurrencyChanged -= PlayerController_OnCurrencyChanged;
 
             _pauseManager.OnPauseChanged -= PauseManager_OnPauseChanged;
 
@@ -75,6 +77,8 @@ namespace FlyingPixel.States
         private void PauseManager_OnPauseChanged()
         {
             _levelView.LegacyParallaxBackground.IsPlaying = !_pauseManager.IsPaused;
+
+            _playerController.View.UseWobbleRotation(!_pauseManager.IsPaused);
         }
 
         private void PlayerController_OnAliveStateChanged()
@@ -84,6 +88,11 @@ namespace FlyingPixel.States
             _playerController.View.ShowHeadAnimation(_playerController.IsDead);
 
             _levelView.LegacyParallaxBackground.IsPlaying = !_playerController.IsDead;
+        }
+
+        private void PlayerController_OnCurrencyChanged()
+        {
+            _audioManager.PlayCoinPickupSound();
         }
 
         private void UpdateSkin()
@@ -106,14 +115,7 @@ namespace FlyingPixel.States
 
             _audioManager.PlayFailureSound();
 
-            if (_gameModel.Diamonds >= _playerController.GetPrice())
-            {
-                _hudManager.ShowAdditional<GameplayFailureHudMediator>();
-            }
-            else
-            {
-                //display menu (2 buttons: restart + main menu)
-            }
+            _hudManager.ShowAdditional<GameplayFailureHudMediator>();
         }
 
         private void Timer_TICK()

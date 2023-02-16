@@ -672,6 +672,7 @@ MonoBehaviour:
   _soundFailure: {fileID: 8300000, guid: 3c83a1c3452cb664ebc249d0557d394d, type: 3}
   _soundTeleport: {fileID: 8300000, guid: f299ab7ff3085064aa50b3d7775d7f58, type: 3}
   _soundClick: {fileID: 8300000, guid: 5c62e8d573fa06f489c9e16c7f8f5ccd, type: 3}
+  _soundCoinPickup: {fileID: 8300000, guid: 54fc97744af018646ba45535fcd3cd05, type: 3}
 --- !u!1 &1263462123
 GameObject:
   m_ObjectHideFlags: 0

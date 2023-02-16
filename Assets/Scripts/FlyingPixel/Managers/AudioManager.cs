@@ -19,6 +19,7 @@ namespace FlyingPixel.Managers
         [SerializeField] private AudioClip _soundFailure;
         [SerializeField] private AudioClip _soundTeleport;
         [SerializeField] private AudioClip _soundClick;
+        [SerializeField] private AudioClip _soundCoinPickup;
 
         public void PlayOneShot(AudioClip clip)
         {
@@ -38,6 +39,11 @@ namespace FlyingPixel.Managers
         public void PlayClickSound()
         {
             PlayOneShot(_soundClick);
+        }
+
+        public void PlayCoinPickupSound()
+        {
+            PlayOneShot(_soundCoinPickup);
         }
 
         public void PlayBackground()
