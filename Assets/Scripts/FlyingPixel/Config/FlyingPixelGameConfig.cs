@@ -5,6 +5,9 @@ namespace FlyingPixel.Config
 {
     public sealed class FlyingPixelGameConfig : GameConfig
     {
+        public string ProjectUrl;
+        public string ProjectUrlDisplay;
+
         public bool AudioEnabledByDefault;
 
         public int StartCoins;
