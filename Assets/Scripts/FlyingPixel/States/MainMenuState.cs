@@ -17,10 +17,12 @@ namespace FlyingPixel.States
             _levelView.LegacyParallaxBackground.IsPlaying = true;
 
             _hudManager.ShowAdditional<MainMenuHudMediator>();
+            _hudManager.ShowAdditional<MainMenuCharactersHudMediator>();
         }
 
         public override void Dispose()
         {
+            _hudManager.HideAdditional<MainMenuCharactersHudMediator>();
             _hudManager.HideAdditional<MainMenuHudMediator>();
         }
     }
