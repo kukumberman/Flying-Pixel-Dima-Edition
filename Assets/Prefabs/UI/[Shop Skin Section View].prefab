@@ -88,6 +88,7 @@ GameObject:
   - component: {fileID: 8666178453006698375}
   - component: {fileID: 2925709972353762098}
   - component: {fileID: 2719611622017369218}
+  - component: {fileID: 5632748411274294978}
   m_Layer: 5
   m_Name: '[Button] Next'
   m_TagString: Untagged
@@ -197,6 +198,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5632748411274294978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647158706423428225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e2f0e7889b519146bd37adfba564ab6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &743862187130873397
 GameObject:
   m_ObjectHideFlags: 0
@@ -209,6 +222,7 @@ GameObject:
   - component: {fileID: 916775873976433457}
   - component: {fileID: 7615389001340308335}
   - component: {fileID: 6965277485161865022}
+  - component: {fileID: 4015651684748187558}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -320,6 +334,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4015651684748187558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743862187130873397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e2f0e7889b519146bd37adfba564ab6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1399617201896551172
 GameObject:
   m_ObjectHideFlags: 0
@@ -1065,6 +1091,7 @@ GameObject:
   - component: {fileID: 5211640433896106260}
   - component: {fileID: 786974171295628885}
   - component: {fileID: 8902962434149796692}
+  - component: {fileID: 8459078190356112963}
   m_Layer: 5
   m_Name: '[Button] Prev'
   m_TagString: Untagged
@@ -1174,6 +1201,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8459078190356112963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8455374669796558851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e2f0e7889b519146bd37adfba564ab6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8547805032176210643
 GameObject:
   m_ObjectHideFlags: 0

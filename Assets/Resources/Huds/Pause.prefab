@@ -414,6 +414,7 @@ GameObject:
   - component: {fileID: 7549403750107520482}
   - component: {fileID: 7549403750107520483}
   - component: {fileID: 7549403750107520492}
+  - component: {fileID: 2193193535353518853}
   m_Layer: 5
   m_Name: '[Button] Menu'
   m_TagString: Untagged
@@ -525,6 +526,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2193193535353518853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7549403750107520494}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e2f0e7889b519146bd37adfba564ab6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7549403750324555332
 GameObject:
   m_ObjectHideFlags: 0
@@ -537,6 +550,7 @@ GameObject:
   - component: {fileID: 7549403750324555384}
   - component: {fileID: 7549403750324555385}
   - component: {fileID: 7549403750324555386}
+  - component: {fileID: 1357019978440972187}
   m_Layer: 5
   m_Name: '[Button] Continue'
   m_TagString: Untagged
@@ -648,6 +662,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1357019978440972187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7549403750324555332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e2f0e7889b519146bd37adfba564ab6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7549403750534027363
 GameObject:
   m_ObjectHideFlags: 0
