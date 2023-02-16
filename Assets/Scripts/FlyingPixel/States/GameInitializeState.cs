@@ -14,6 +14,7 @@ namespace FlyingPixel.States
         [Inject] private FlyingPixelStartBehaviour _game;
         [Inject] private GameStateManager _gameStateManager;
         [Inject] private Context _context;
+        [Inject] private Managers.AudioManager _audioManager;
 
         private FlyingPixelGameConfig _config;
         private FlyingPixelGameModel _gameModel;
@@ -29,6 +30,10 @@ namespace FlyingPixel.States
             _context.Install(new Managers.SkinManager());
             _context.Install(new PauseManager());
             _context.ApplyInstall();
+
+            _audioManager.ToggleVolume(_gameModel.AudioEnabled);
+
+            _audioManager.PlayBackground();
 
             GameState next = GetNextState();
             _gameStateManager.SwitchToState(next);

@@ -93,6 +93,7 @@ namespace FlyingPixel.UI
         [Inject] private GameStateManager _gameStateManager;
         [Inject] private FlyingPixelSpriteManager _spriteManager;
         [Inject] private HudManager _hudManager;
+        [Inject] private Managers.AudioManager _audioManager;
 
         private MainMenuHudModel _hudModel;
 
@@ -137,6 +138,8 @@ namespace FlyingPixel.UI
         {
             _gameModel.AudioEnabled = !_gameModel.AudioEnabled;
             _gameModel.Save();
+
+            _audioManager.ToggleVolume(_gameModel.AudioEnabled);
 
             _hudModel.AudioIconSprite = _spriteManager.GetAudioIconSprite(_gameModel.AudioEnabled);
             _hudModel.SetChanged();

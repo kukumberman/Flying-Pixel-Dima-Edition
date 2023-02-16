@@ -19,6 +19,7 @@ namespace FlyingPixel.States
         [Inject] private FlyingPixelGameModel _gameModel;
         [Inject] private Timer _timer;
         [Inject] private Context _context;
+        [Inject] private Managers.AudioManager _audioManager;
 
         private PlayerController _playerController;
         private Managers.ChunkManager _chunkManager;
@@ -88,9 +89,8 @@ namespace FlyingPixel.States
             {
                 return;
             }
-            
-            //todo
-            //play music
+
+            _audioManager.PlayFailureSound();
 
             if (_gameModel.Diamonds >= _playerController.GetPrice())
             {
@@ -125,6 +125,7 @@ namespace FlyingPixel.States
             if (KeyPressed() && inputAllowed)
             {
                 _playerController.TeleportToShadow();
+                _audioManager.PlayTeleportSound();
             }
         }
 
