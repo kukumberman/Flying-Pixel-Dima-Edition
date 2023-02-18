@@ -27,7 +27,7 @@ public sealed class ScreenshotMaker : MonoBehaviour
             canvas.renderMode = RenderMode.ScreenSpaceCamera;
             canvas.worldCamera = _camera;
             canvas.sortingOrder = 10;
-            canvas.planeDistance = 0.25f;
+            canvas.planeDistance = _camera.nearClipPlane + 1e-2f;
         }
 
         _renderTexture = new RenderTexture(_size.x, _size.y, 24);

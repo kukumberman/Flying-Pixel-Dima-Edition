@@ -18,7 +18,14 @@ namespace FlyingPixel.Level
             var matrix = _canvasTransform.worldToLocalMatrix;
             Vector2 faceScreenPoint = matrix.MultiplyPoint(_eyesCenter.position);
 
-            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvasTransform, Input.mousePosition, null, out var mousePosition))
+            var inputMousePosition = Input.mousePosition;
+
+            if (_canvas.renderMode == RenderMode.ScreenSpaceCamera && _canvas.worldCamera != null)
+            {
+                inputMousePosition = _canvas.worldCamera.ScreenToWorldPoint(inputMousePosition);
+            }
+
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvasTransform, inputMousePosition, null, out var mousePosition))
             {
                 var direction = mousePosition - faceScreenPoint;
                 direction.Normalize();
