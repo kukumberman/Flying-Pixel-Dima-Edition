@@ -26,6 +26,8 @@ namespace FlyingPixel.States
 
         public override void Initialize()
         {
+            _levelView.LegacyParallaxBackground.IsPlaying = true;
+
             _chunkManager = new();
 
             var playerView = _levelView.PlayerView;
